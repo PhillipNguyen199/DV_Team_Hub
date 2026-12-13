@@ -71,7 +71,7 @@ import {
   PlusCircle, Search, Calendar, CheckCircle2, PlayCircle, Lock, Unlock, LogOut, Shield, Users,
   FolderPlus, Bell, X, Trash2, Edit3, Settings, Clock, ChevronRight, Check, KeyRound, Filter,
   Download, AlertTriangle, UserX, UserCheck, Save, Copy, User, Loader2, Mail, LogIn, RefreshCw,
-  Menu, List, CalendarDays
+  Menu, List, CalendarDays, Archive, RotateCcw, ChevronDown
 } from 'lucide-react';
 import { initializeApp } from 'firebase/app';
 import {
@@ -80,7 +80,8 @@ import {
   createUserWithEmailAndPassword, updatePassword, reauthenticateWithCredential, EmailAuthProvider
 } from 'firebase/auth';
 import {
-  initializeFirestore, Timestamp, collection, doc, getDoc, getDocs, onSnapshot, addDoc, setDoc, updateDoc, writeBatch, runTransaction, serverTimestamp
+  initializeFirestore, Timestamp, collection, doc, getDoc, getDocs, onSnapshot, addDoc, setDoc, updateDoc, writeBatch, runTransaction, serverTimestamp,
+  query, orderBy, limit
 } from 'firebase/firestore';
 
 // =====================================================================
@@ -645,7 +646,12 @@ function Dashboard({ me, authUser }) {
   const [filterPeriod, setFilterPeriod] = useState('ALL');
   const [filterStatus, setFilterStatus] = useState('ALL');
   const [onlyMine, setOnlyMine] = useState(false);
-  const [projectScope, setProjectScope] = useState('MY');
+  const [projectScope, setProjectScope] = useState('MY'); // MY | ALL | ARCHIVED
+  const [filterHandler, setFilterHandler] = useState('ALL');
+  const [sortBy, setSortBy] = useState('start');        // 'start' = theo ngày bắt đầu, 'deadline' = Deadline gần nhất trước
+  const [adminMenu, setAdminMenu] = useState(null);     // vị trí menu "Quản trị" (null = đang đóng)
+  const [dupModal, setDupModal] = useState(null);       // cửa sổ Nhân bản dự án
+  const restoreInputRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState(null);
   const [navOpen, setNavOpen] = useState(false);        // Điện thoại: mở/đóng danh sách dự án
@@ -729,7 +735,10 @@ function Dashboard({ me, authUser }) {
     ...projects.filter(p => p.createdBy === me.id || (p.memberIds || []).includes(me.id)).map(p => p.id),
     ...tasks.filter(t => t.requesterId === me.id || t.handlerId === me.id).map(t => t.projectId)
   ]), [projects, tasks, me.id]);
-  const displayedProjects = projectScope === 'ALL' ? sortedProjects : sortedProjects.filter(p => myProjectIds.has(p.id));
+  // Dự án đã lưu trữ chỉ hiện khi chọn "Đã lưu trữ"
+  const displayedProjects = projectScope === 'ARCHIVED'
+    ? sortedProjects.filter(p => p.archived)
+    : sortedProjects.filter(p => !p.archived && (projectScope === 'ALL' || myProjectIds.has(p.id)));
   const activeProject = displayedProjects.find(p => p.id === selectedProjectId) || displayedProjects[0] || null;
 
   useEffect(() => {
@@ -783,7 +792,7 @@ function Dashboard({ me, authUser }) {
 
   const visibleRows = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return allProjectTasks.filter(({ task: t, metrics, status }) => {
+    const rows = allProjectTasks.filter(({ task: t, metrics, status }) => {
       const h = getUserById(t.handlerId);
       const r = getUserById(t.requesterId);
       const matchSearch = !q || [t.name, t.code, t.category, h.name, r.name].some((v) => String(v || '').toLowerCase().includes(q));
@@ -791,13 +800,29 @@ function Dashboard({ me, authUser }) {
       const matchPeriod = filterPeriod === 'ALL' || metrics.periods.includes(filterPeriod);
       const matchStatus = filterStatus === 'ALL' || status === filterStatus;
       const matchMine = !onlyMine || t.handlerId === me.id || t.requesterId === me.id;
-      return matchSearch && matchDept && matchPeriod && matchStatus && matchMine;
+      const matchHandler = filterHandler === 'ALL' || t.handlerId === filterHandler;
+      return matchSearch && matchDept && matchPeriod && matchStatus && matchMine && matchHandler;
     });
-  }, [allProjectTasks, searchQuery, filterDept, filterPeriod, filterStatus, onlyMine, usersById, me.id]);
+    if (sortBy !== 'deadline') return rows;
+    // Deadline gần nhất lên trước; việc đã xong và việc không có Deadline xuống cuối
+    return [...rows].sort((a, b) =>
+      (a.task.isCompleted ? 1 : 0) - (b.task.isCompleted ? 1 : 0)
+      || String(a.task.deadlineDate || '9999').localeCompare(String(b.task.deadlineDate || '9999'))
+      || codeNumber(a.task.code) - codeNumber(b.task.code));
+  }, [allProjectTasks, searchQuery, filterDept, filterPeriod, filterStatus, onlyMine, filterHandler, sortBy, usersById, me.id]);
 
-  const hasActiveFilter = searchQuery.trim() !== '' || filterDept !== 'ALL' || filterPeriod !== 'ALL' || filterStatus !== 'ALL' || onlyMine;
+  // Danh sách người xử lý có trong dự án đang xem (cho ô lọc)
+  const handlerOptions = useMemo(() => {
+    const ids = Array.from(new Set(allProjectTasks.map((r) => r.task.handlerId).filter(Boolean)));
+    return ids.map((id) => ({ id, name: usersById[id]?.name || 'Đã xóa / Chưa gán' })).sort((a, b) => a.name.localeCompare(b.name));
+  }, [allProjectTasks, usersById]);
+  useEffect(() => {
+    if (filterHandler !== 'ALL' && !handlerOptions.some((h) => h.id === filterHandler)) setFilterHandler('ALL');
+  }, [handlerOptions, filterHandler]);
+
+  const hasActiveFilter = searchQuery.trim() !== '' || filterDept !== 'ALL' || filterPeriod !== 'ALL' || filterStatus !== 'ALL' || onlyMine || filterHandler !== 'ALL';
   const clearAllFilters = () => {
-    setSearchQuery(''); setFilterDept('ALL'); setFilterPeriod('ALL'); setFilterStatus('ALL'); setOnlyMine(false);
+    setSearchQuery(''); setFilterDept('ALL'); setFilterPeriod('ALL'); setFilterStatus('ALL'); setOnlyMine(false); setFilterHandler('ALL');
   };
 
   const getProjectDoneCount = (pid) => {
@@ -974,6 +999,83 @@ function Dashboard({ me, authUser }) {
     }, 'Đã xóa dự án', `Đã xóa "${proj.name}".`);
   };
 
+  // Lưu trữ thay cho xóa: dự án và request được giữ nguyên, chỉ ẩn khỏi danh sách. Khôi phục được bất cứ lúc nào.
+  const setProjectArchived = async (proj, archived, e) => {
+    if (e) e.stopPropagation();
+    if (!canManageProject(proj)) return;
+    if (archived && !window.confirm(`Lưu trữ dự án "${proj.name}"?\nDự án và các request được giữ nguyên, chỉ ẩn khỏi danh sách.\nXem lại hoặc khôi phục ở mục "Đã lưu trữ".`)) return;
+    remember('projects', proj);
+    await run(() => guardedUpdate('projects', proj.id, { archived }), archived ? 'Đã lưu trữ dự án' : 'Đã khôi phục dự án', proj.name);
+  };
+
+  // ---------------- NHÂN BẢN DỰ ÁN SANG PERIOD KHÁC ----------------
+  // Dời toàn bộ dự án đi một số tuần chẵn, nên Thứ trong tuần của từng request được giữ nguyên.
+  const openDupProject = (proj, e) => {
+    if (e) e.stopPropagation();
+    const startMon = mondayOf(getProjectRange(proj, today).start);
+    const pw = getPanelWeek(startMon, panel);
+    const yearDef = panel.years.find((y) => y.year === pw.year);
+    const periodWeeks = yearDef && yearDef.leapPeriod === pw.period ? 5 : 4;
+    setNavOpen(false);
+    setDupModal({ projectId: proj.id, name: proj.name || '', targetMonday: addDays(startMon, periodWeeks * 7), withTasks: true, error: '' });
+  };
+  const dupSource = dupModal ? projects.find((p) => p.id === dupModal.projectId) || null : null;
+  const dupPlan = (() => {
+    if (!dupModal || !dupSource || !dupModal.targetMonday) return null;
+    const range = getProjectRange(dupSource, today);
+    const shift = diffDays(mondayOf(range.start), dupModal.targetMonday);
+    const srcTasks = tasks
+      .filter((t) => t.projectId === dupSource.id && isIsoDate(t.startDate))
+      .sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)) || codeNumber(a.code) - codeNumber(b.code));
+    const srcGrid = buildCalendarGrid(dupSource, today, panel);
+    const start = addDays(range.start, shift);
+    const end = addDays(range.end, shift);
+    const weekNotes = Object.fromEntries(srcGrid.weeks.filter((w) => w.subtitle).map((w) => [addDays(w.monday, shift), w.subtitle]));
+    return { shift, start, end, srcTasks, weekNotes, grid: buildCalendarGrid({ startDate: start, endDate: end, weekNotes }, today, panel) };
+  })();
+  const handleDuplicateProject = async (e) => {
+    e.preventDefault();
+    if (!dupModal || !dupSource || !dupPlan) return;
+    const name = dupModal.name.trim();
+    if (!name) return setDupModal({ ...dupModal, error: 'Vui lòng nhập Tên dự án.' });
+    const { shift, start, end, weekNotes, grid } = dupPlan;
+    const list = dupModal.withTasks ? dupPlan.srcTasks : [];
+    if (list.length > 400) return setDupModal({ ...dupModal, error: 'Dự án có hơn 400 request nên không nhân bản kèm request trong một lần được. Hãy bỏ chọn "Sao chép request".' });
+    const projRef = doc(collection(db, 'projects'));
+    const counterRef = doc(db, 'meta', 'taskCounter');
+    const maxLocal = tasks.reduce((m, t) => Math.max(m, codeNumber(t.code)), 0);
+    const ok = await run(() => runTransaction(db, async (tx) => {
+      const snap = await tx.get(counterRef);
+      let next = Math.max(snap.exists() ? Number(snap.data().last) || 0 : 0, maxLocal);
+      tx.set(projRef, {
+        name, code: dupSource.code || '', market: dupSource.market || '',
+        startDate: start, endDate: end, weekNotes,
+        weekCodes: grid.weeks.map((w) => w.weekCode), weekSubtitles: grid.weeks.map((w) => w.subtitle),
+        memberIds: Array.from(new Set([me.id, ...(dupSource.memberIds || [])])),
+        copiedFrom: dupSource.id,
+        createdBy: me.id, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), updatedBy: me.id
+      });
+      list.forEach((t) => {
+        next += 1;
+        tx.set(doc(collection(db, 'tasks')), {
+          projectId: projRef.id, code: `REQ-${String(next).padStart(3, '0')}`,
+          name: t.name, category: t.category || CATEGORIES[0], requesterId: t.requesterId, handlerId: t.handlerId,
+          startDate: addDays(t.startDate, shift), deadlineDate: t.deadlineDate ? addDays(t.deadlineDate, shift) : '',
+          isCompleted: false, completedDate: null, stage: 'In Progress', priority: t.priority || 'Normal', note: t.note || '',
+          createdBy: me.id, createdAt: serverTimestamp(), updatedAt: serverTimestamp(), updatedBy: me.id
+        });
+      });
+      if (list.length > 0) tx.set(counterRef, { last: next });
+      tx.set(doc(collection(db, 'auditLogs')), { actorId: me.id, action: 'CREATE', kind: 'projects', itemId: projRef.id, at: serverTimestamp() });
+    }), 'Đã nhân bản dự án', `"${name}" bắt đầu ${formatFullVNDate(start)}, kèm ${list.length} request ở trạng thái chưa làm.`);
+    if (ok) {
+      setSelectedProjectId(projRef.id);
+      if (projectScope === 'ARCHIVED') setProjectScope('MY');
+      setDupModal(null);
+      setFilterPeriod('ALL');
+    }
+  };
+
   // ---------------- LỊCH PANEL & NGÀY LỄ (ADMIN) ----------------
   const openCalModal = () => {
     if (!isAdmin) return;
@@ -1048,6 +1150,7 @@ function Dashboard({ me, authUser }) {
 
   const openCreateTaskModal = () => {
     if (!activeProject) return;
+    if (activeProject.archived) return notify('Dự án đã lưu trữ', 'Khôi phục dự án trước khi tạo request mới.', 'error');
     setNewTask(emptyNewTask(me, today));
     setShowTaskModal(true);
   };
@@ -1205,6 +1308,7 @@ function Dashboard({ me, authUser }) {
 
 
   // Backup JSON chỉ dành cho Admin. JSON lưu ID để bảo toàn liên kết.
+  const META_BACKUP_IDS = ['panelCalendar', 'taskCounter'];
   const backupData = async () => {
     if (!isAdmin) return;
     await run(async () => {
@@ -1212,6 +1316,14 @@ function Dashboard({ me, authUser }) {
       for (const kind of ['users','projects','tasks']) {
         const snap = await getDocs(collection(db, kind));
         groups[kind] = snap.docs.map(d => ({id:d.id,data:d.data()}));
+      }
+      // Lịch Panel + bộ đếm mã REQ (đọc từng tài liệu; cái nào chưa có hoặc chưa được cấp quyền thì bỏ qua)
+      groups.meta = [];
+      for (const id of META_BACKUP_IDS) {
+        try {
+          const s = await getDoc(doc(db, 'meta', id));
+          if (s.exists()) groups.meta.push({ id, data: s.data() });
+        } catch (err) { console.warn(`Backup: không đọc được meta/${id}`, err); }
       }
       const payload = { format:'dv-team-hub-v1', savedAt:new Date().toISOString(), groups };
       const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
@@ -1228,7 +1340,10 @@ function Dashboard({ me, authUser }) {
       if(backup.format!=='dv-team-hub-v1'||!backup.groups||!['users','projects','tasks'].every(k=>Array.isArray(backup.groups[k]))) throw Error('File không đúng định dạng.');
       const rows=['users','projects','tasks'].flatMap(kind=>backup.groups[kind].map(row=>({kind,row})));
       if(rows.some(({row})=>!row||typeof row.id!=='string'||!row.id||!row.data||typeof row.data!=='object'||Array.isArray(row.data)))throw Error('Có bản ghi không hợp lệ.');
-      const counts=['users','projects','tasks'].map(k=>`${k}: ${backup.groups[k].length}`).join(', ');
+      // File Backup cũ không có nhóm meta -> vẫn khôi phục bình thường
+      const metaRows=(Array.isArray(backup.groups.meta)?backup.groups.meta:[]).filter(r=>r&&META_BACKUP_IDS.includes(r.id)&&r.data&&typeof r.data==='object'&&!Array.isArray(r.data));
+      let metaFailed=0;
+      const counts=['users','projects','tasks'].map(k=>`${k}: ${backup.groups[k].length}`).join(', ')+(metaRows.length?`, lịch Panel/bộ đếm: ${metaRows.length}`:'');
       if(!window.confirm(`Backup ${backup.savedAt || ''}\n${counts}\n\nKhôi phục các bản ghi này? Dữ liệu hiện tại không có trong backup sẽ được giữ nguyên.`))return;
       const decode=v=>{
         if(Array.isArray(v))return v.map(decode);
@@ -1245,14 +1360,26 @@ function Dashboard({ me, authUser }) {
           rows.slice(i,i+350).forEach(({kind,row})=>batch.set(doc(db,kind,row.id),decode(row.data)));
           await batch.commit();
         }
-        await addDoc(collection(db,'auditLogs'),{actorId:me.id,action:'RESTORE',kind:'backup',at:serverTimestamp(),savedAt:backup.savedAt,counts});
+        for(const row of metaRows){
+          try{ await setDoc(doc(db,'meta',row.id),decode(row.data)); }catch(err){ console.error(err); metaFailed++; }
+        }
+        await addDoc(collection(db,'auditLogs'),{actorId:me.id,action:'RESTORE',kind:'backup',at:serverTimestamp(),savedAt:backup.savedAt||'',counts});
       },'Đã khôi phục','Kiểm tra lại dữ liệu và liên kết User.');
+      if(metaFailed>0)notify('Khôi phục chưa đủ','Users, Projects, Requests đã khôi phục, nhưng chưa ghi được Lịch Panel / bộ đếm REQ. Kiểm tra Firestore Rules cho meta/panelCalendar.','error');
     }catch(err){notify('Restore không thành công',err.message||String(err),'error');}
   };
+  // Audit Log chỉ tải khi Admin mở cửa sổ, và chỉ lấy 300 dòng mới nhất (đỡ tốn lượt đọc Firestore)
+  const AUDIT_LIMIT = 300;
+  const [auditLoading, setAuditLoading] = useState(false);
   useEffect(()=>{
-    if(!isAdmin)return;
-    return onSnapshot(collection(db,'auditLogs'),snap=>setAuditLogs(snap.docs.map(d=>({id:d.id,...d.data()}))),err=>console.error('Audit:',err));
-  },[isAdmin]);
+    if(!isAdmin||!showAudit)return undefined;
+    setAuditLoading(true);
+    return onSnapshot(
+      query(collection(db,'auditLogs'),orderBy('at','desc'),limit(AUDIT_LIMIT)),
+      snap=>{setAuditLogs(snap.docs.map(d=>({id:d.id,...d.data()})));setAuditLoading(false);},
+      err=>{console.error('Audit:',err);setAuditLoading(false);notify('Không tải được Audit Log',friendlyError(err),'error');}
+    );
+  },[isAdmin,showAudit]);
 
   // Hiển thị Audit Log theo ngôn ngữ người dùng, không hiển thị JSON thô.
   const auditActions = { CREATE: 'Đã tạo', UPDATE: 'Đã cập nhật', DELETE: 'Đã xóa', RESTORE: 'Đã khôi phục dữ liệu' };
@@ -1262,11 +1389,11 @@ function Dashboard({ me, authUser }) {
     startDate:'Ngày bắt đầu', endDate:'Ngày kết thúc', deadlineDate:'Deadline', completedDate:'Ngày hoàn thành',
     isCompleted:'Hoàn thành', requesterId:'Người yêu cầu', handlerId:'Người xử lý',
     memberIds:'Người tham gia', weekCodes:'Mã tuần', weekSubtitles:'Tên Phase',
-    active:'Trạng thái tài khoản', role:'Quyền', dept:'Team'
+    active:'Trạng thái tài khoản', role:'Quyền', dept:'Team', archived:'Lưu trữ'
   };
   const auditValue = (key, value) => {
     if (value === undefined || value === null || value === '') return 'Trống';
-    if (key === 'isCompleted') return value ? 'Có' : 'Không';
+    if (key === 'isCompleted' || key === 'archived') return value ? 'Có' : 'Không';
     if (key === 'active') return value ? 'Đang hoạt động' : 'Đã khóa';
     if (['requesterId','handlerId'].includes(key)) return usersById[value]?.name || 'User không còn trong danh sách';
     if (key === 'memberIds' && Array.isArray(value)) return value.map(id => usersById[id]?.name || 'User không còn trong danh sách').join(', ') || 'Không có';
@@ -1399,7 +1526,9 @@ function Dashboard({ me, authUser }) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
+      if (adminMenu) return setAdminMenu(null);
       if (deleteUserData) return setDeleteUserData(null);
+      if (dupModal) return setDupModal(null);
       if (showAudit) return setShowAudit(false);
       if (calModal) return setCalModal(null);
       if (detailId) return closeDetail();
@@ -1452,13 +1581,15 @@ function Dashboard({ me, authUser }) {
           <div className="px-2 pb-1 flex items-center justify-between gap-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300/80 whitespace-nowrap">Danh sách Dự án ({displayedProjects.length})</span>
             <select aria-label="Lọc danh sách dự án" value={projectScope} onChange={e => setProjectScope(e.target.value)}
-              className="min-w-0 max-w-[150px] lg:max-w-[110px] rounded-md bg-white text-[#004A52] px-1.5 py-1 text-[10px] font-bold normal-case shadow-sm">
-              <option value="MY">My Projects</option><option value="ALL">All Projects</option>
+              className="min-w-0 max-w-[150px] lg:max-w-[112px] rounded-md bg-white text-[#004A52] px-1.5 py-1 text-[10px] font-bold normal-case shadow-sm">
+              <option value="MY">My Projects</option><option value="ALL">All Projects</option><option value="ARCHIVED">Đã lưu trữ</option>
             </select>
           </div>
 
           {displayedProjects.length === 0 && (
-            <div className="px-2 py-4 text-[11px] text-teal-100/80">Chưa có dự án nào. Bấm “Tạo Dự Án Mới” để bắt đầu.</div>
+            <div className="px-2 py-4 text-[11px] text-teal-100/80">
+              {projectScope === 'ARCHIVED' ? 'Chưa có dự án nào được lưu trữ.' : projectScope === 'MY' ? 'Bạn chưa tham gia dự án nào. Chọn “All Projects” để xem tất cả, hoặc bấm “Tạo Dự Án Mới”.' : 'Chưa có dự án nào. Bấm “Tạo Dự Án Mới” để bắt đầu.'}
+            </div>
           )}
 
           {displayedProjects.map((proj) => {
@@ -1482,16 +1613,31 @@ function Dashboard({ me, authUser }) {
                     </span>
                     {proj.code && <span className="text-[10px] text-teal-200 truncate">{proj.code}</span>}
                   </div>
-                  {canManageProject(proj) && (
-                    <div className="flex items-center gap-1 opacity-70 group-hover:opacity-100">
-                      <button onClick={(e) => openEditProject(proj, e)} title="Sửa dự án & lịch" className="p-1 rounded hover:bg-white/20 text-teal-200 hover:text-white">
-                        <Edit3 size={12} />
-                      </button>
-                      <button onClick={(e) => handleDeleteProject(proj, e)} title="Xóa dự án" className="p-1 rounded hover:bg-red-500/80 text-teal-200 hover:text-white">
-                        <Trash2 size={12} />
-                      </button>
-                    </div>
-                  )}
+                  <div className="flex items-center gap-0.5 opacity-70 group-hover:opacity-100 shrink-0">
+                    <button onClick={(e) => openDupProject(proj, e)} title="Nhân bản sang Period khác" aria-label="Nhân bản dự án" className="p-1 rounded hover:bg-white/20 text-teal-200 hover:text-white">
+                      <Copy size={12} />
+                    </button>
+                    {canManageProject(proj) && !proj.archived && (
+                      <>
+                        <button onClick={(e) => openEditProject(proj, e)} title="Sửa dự án & thời gian" aria-label="Sửa dự án" className="p-1 rounded hover:bg-white/20 text-teal-200 hover:text-white">
+                          <Edit3 size={12} />
+                        </button>
+                        <button onClick={(e) => setProjectArchived(proj, true, e)} title="Lưu trữ dự án (không xóa dữ liệu)" aria-label="Lưu trữ dự án" className="p-1 rounded hover:bg-white/20 text-teal-200 hover:text-white">
+                          <Archive size={12} />
+                        </button>
+                      </>
+                    )}
+                    {canManageProject(proj) && proj.archived && (
+                      <>
+                        <button onClick={(e) => setProjectArchived(proj, false, e)} title="Khôi phục dự án" aria-label="Khôi phục dự án" className="p-1 rounded hover:bg-white/20 text-teal-200 hover:text-white">
+                          <RotateCcw size={12} />
+                        </button>
+                        <button onClick={(e) => handleDeleteProject(proj, e)} title="Xóa hẳn dự án và request (không hoàn tác được)" aria-label="Xóa hẳn dự án" className="p-1 rounded hover:bg-red-500/80 text-teal-200 hover:text-white">
+                          <Trash2 size={12} />
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </div>
                 <div className="font-bold text-sm truncate mb-1.5 flex items-center justify-between">
                   <span className="truncate">{proj.name}</span>
@@ -1593,7 +1739,15 @@ function Dashboard({ me, authUser }) {
                   {activeProject.code && (
                     <span className="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs font-bold rounded">{activeProject.code}</span>
                   )}
-                  {canManageProject(activeProject) && (
+                  {activeProject.archived && (
+                    <span className="px-2 py-0.5 bg-slate-200 text-slate-700 text-xs font-bold rounded inline-flex items-center gap-1"><Archive size={12} /> Đã lưu trữ</span>
+                  )}
+                  {canManageProject(activeProject) && activeProject.archived && (
+                    <button onClick={(e) => setProjectArchived(activeProject, false, e)} className="inline-flex items-center gap-1 text-xs font-bold text-[#007A86] hover:underline ml-1">
+                      <RotateCcw size={13} /> Khôi phục
+                    </button>
+                  )}
+                  {canManageProject(activeProject) && !activeProject.archived && (
                     <button onClick={(e) => openEditProject(activeProject, e)} className="inline-flex items-center gap-1 text-xs font-bold text-[#007A86] hover:underline ml-1">
                       <Settings size={13} /> Chỉnh thời gian / Đổi tên
                     </button>
@@ -1632,22 +1786,23 @@ function Dashboard({ me, authUser }) {
                 >
                   <Download size={15} className="text-[#007A86]" /> Xuất Excel
                 </button>
-                {isAdmin && <>
-                  <button onClick={openCalModal} title="Khai báo lịch P%W% từng năm và ngày nghỉ lễ" className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3 py-2 rounded-xl border border-teal-200 bg-teal-50/60 hover:bg-teal-50 text-[#004A52] text-xs font-bold">
-                    <CalendarDays size={15} className="text-[#007A86]" /> Lịch Panel
-                  </button>
-                  <button onClick={backupData} disabled={busy} className="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl border border-teal-200 text-xs font-bold">Backup JSON</button>
-                  <label className="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl border border-amber-200 text-xs font-bold cursor-pointer">Restore JSON
-                    <input type="file" accept=".json,application/json" className="hidden" onChange={restoreData}/>
-                  </label>
-                  <button onClick={()=>setShowAudit(true)} className="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold">Audit Log</button>
-                </>}
+                <button
+                  onClick={() => openDupProject(activeProject)}
+                  title="Tạo dự án mới giống dự án này cho Period khác, kèm toàn bộ request"
+                  className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold"
+                >
+                  <Copy size={15} className="text-[#007A86]" /> Nhân bản
+                </button>
                 {isAdmin && (
                   <button
-                    onClick={() => { setUserFormError(''); setEditingUser(null); setShowUserModal(true); }}
+                    onClick={(e) => {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      setAdminMenu({ top: r.bottom + 6, right: Math.max(8, window.innerWidth - r.right) });
+                    }}
+                    aria-haspopup="menu" aria-expanded={Boolean(adminMenu)}
                     className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold"
                   >
-                    <Users size={15} className="text-[#007A86]" /> Quản lý User ({users.length})
+                    <Shield size={15} className="text-[#007A86]" /> Quản trị <ChevronDown size={13} />
                   </button>
                 )}
                 <button
@@ -1733,6 +1888,22 @@ function Dashboard({ me, authUser }) {
                 >
                   <User size={12} /> Việc của tôi
                 </button>
+                {handlerOptions.length > 1 && (
+                  <select
+                    aria-label="Lọc theo người xử lý" value={filterHandler} onChange={(e) => setFilterHandler(e.target.value)}
+                    className={`max-w-[190px] px-2 py-1.5 rounded-lg text-[11px] font-bold border ${filterHandler !== 'ALL' ? 'bg-[#004A52] border-[#004A52] text-white' : 'bg-white border-slate-200 text-slate-600'}`}
+                  >
+                    <option value="ALL">Người xử lý: Tất cả</option>
+                    {handlerOptions.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
+                  </select>
+                )}
+                <select
+                  aria-label="Sắp xếp request" value={sortBy} onChange={(e) => setSortBy(e.target.value)}
+                  className="px-2 py-1.5 rounded-lg text-[11px] font-bold border bg-white border-slate-200 text-slate-600"
+                >
+                  <option value="start">Xếp theo: Ngày bắt đầu</option>
+                  <option value="deadline">Xếp theo: Deadline gần nhất</option>
+                </select>
                 {/* Điện thoại: đổi giữa danh sách thẻ và bảng lịch */}
                 <div className="md:hidden ml-auto flex items-center bg-slate-100 p-1 rounded-lg text-[11px] font-bold gap-0.5">
                   <button onClick={() => setMobileView('list')} className={`px-2.5 py-1 rounded-md flex items-center gap-1 ${mobileView === 'list' ? 'bg-[#004A52] text-white' : 'text-slate-600'}`}>
@@ -2246,9 +2417,11 @@ function Dashboard({ me, authUser }) {
               <p className="text-xs text-slate-500">Nhật ký thao tác trên Project và Request, chỉ Admin được xem.</p></div>
             <button aria-label="Đóng lịch sử thay đổi" onClick={() => setShowAudit(false)} className="p-2 rounded-lg hover:bg-slate-100"><X size={18}/></button>
           </div>
-          {auditLogs.length === 0 && <p className="text-sm text-slate-500 py-8 text-center">Chưa có lịch sử thay đổi.</p>}
+          {auditLoading && auditLogs.length === 0 && <p className="text-sm text-slate-500 py-8 text-center flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin text-[#007A86]" /> Đang tải lịch sử...</p>}
+          {!auditLoading && auditLogs.length === 0 && <p className="text-sm text-slate-500 py-8 text-center">Chưa có lịch sử thay đổi.</p>}
+          {auditLogs.length >= AUDIT_LIMIT && <p className="text-[11px] text-slate-400 mb-2">Đang hiển thị {AUDIT_LIMIT} thao tác mới nhất.</p>}
           <div className="space-y-2">
-            {[...auditLogs].sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0)).slice(0,300).map(log => {
+            {[...auditLogs].sort((a,b)=>(b.at?.seconds||0)-(a.at?.seconds||0)).slice(0,AUDIT_LIMIT).map(log => {
               const changed = auditChanges(log);
               const who = usersById[log.actorId]?.name || 'Tài khoản không còn trong danh sách';
               return <div key={log.id} className="border border-slate-200 rounded-xl p-3 text-xs bg-white hover:bg-slate-50/50">
@@ -2764,6 +2937,111 @@ function Dashboard({ me, authUser }) {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* ==================== MODAL: NHÂN BẢN DỰ ÁN ==================== */}
+      {dupModal && dupSource && (() => {
+        const known = new Set(panelWeekOptions.map((w) => w.monday));
+        const optionYears = Array.from(new Set(panelWeekOptions.map((w) => w.year)));
+        const doneCount = dupPlan ? dupPlan.srcTasks.filter((t) => t.isCompleted).length : 0;
+        const holidayHits = dupPlan && dupModal.withTasks
+          ? dupPlan.srcTasks.filter((t) => t.deadlineDate && panel.holidays[addDays(t.deadlineDate, dupPlan.shift)]).length
+          : 0;
+        return (
+          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setDupModal(null); }}>
+            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+              <div className="bg-[#004A52] text-white p-4 sm:p-5 flex items-center justify-between">
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold flex items-center gap-2"><Copy size={17} className="text-[#FFD61F]" /> Nhân bản dự án</h3>
+                  <p className="text-xs text-teal-200 truncate">Từ: {dupSource.name}</p>
+                </div>
+                <button onClick={() => setDupModal(null)} className="p-1.5 hover:bg-white/10 rounded-lg shrink-0"><X size={18} /></button>
+              </div>
+              <form onSubmit={handleDuplicateProject} className="p-4 sm:p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1">Tên dự án mới *</label>
+                  <input
+                    type="text" autoFocus value={dupModal.name}
+                    onChange={(e) => setDupModal({ ...dupModal, name: e.target.value, error: '' })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold"
+                  />
+                </div>
+                <div className="bg-[#FFF9E6] p-3.5 rounded-xl border border-amber-200 space-y-2">
+                  <label className="font-bold text-slate-800 block">Tuần bắt đầu của dự án mới *</label>
+                  <select
+                    value={dupModal.targetMonday} onChange={(e) => setDupModal({ ...dupModal, targetMonday: e.target.value, error: '' })}
+                    className="w-full px-2.5 py-2 border border-slate-300 rounded-xl bg-white font-extrabold text-[#004A52]"
+                  >
+                    {!known.has(dupModal.targetMonday) && <option value={dupModal.targetMonday}>{getPanelWeek(dupModal.targetMonday, panel).code} · {formatShortDate(dupModal.targetMonday)} (năm chưa khai báo)</option>}
+                    {optionYears.map((yr) => (
+                      <optgroup key={yr} label={`Lịch Panel ${yr}`}>
+                        {panelWeekOptions.filter((w) => w.year === yr).map((w) => (
+                          <option key={w.monday} value={w.monday}>{w.code} · {formatShortDate(w.monday)} – {formatShortDate(addDays(w.monday, 4))}</option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                  {dupPlan && (
+                    <p className="text-[11px] text-slate-600">
+                      Dự án mới: <strong>{formatFullVNDate(dupPlan.start)}</strong> → <strong>{formatFullVNDate(dupPlan.end)}</strong>{' '}
+                      ({dupPlan.grid.weeks[0]?.label} → {dupPlan.grid.weeks[dupPlan.grid.weeks.length - 1]?.label}),{' '}
+                      {dupPlan.shift === 0 ? 'cùng thời gian với dự án gốc' : `dời ${dupPlan.shift > 0 ? 'sau' : 'trước'} ${Math.abs(dupPlan.shift) / 7} tuần`}. Mặc định là cùng tuần của Period kế tiếp.
+                    </p>
+                  )}
+                </div>
+                <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" className="mt-0.5" checked={dupModal.withTasks} onChange={(e) => setDupModal({ ...dupModal, withTasks: e.target.checked, error: '' })} />
+                  <span>
+                    <span className="font-bold text-slate-800 block">Sao chép {dupPlan ? dupPlan.srcTasks.length : 0} request</span>
+                    <span className="text-slate-500 text-[11px]">
+                      Giữ tên, loại, người yêu cầu, người xử lý, ưu tiên và ghi chú. Ngày bắt đầu và Deadline dời theo dự án. Tất cả về trạng thái “Đang xử lý”, nhận mã REQ mới{doneCount > 0 ? ` (kể cả ${doneCount} việc đã hoàn thành ở dự án gốc)` : ''}.
+                    </span>
+                  </span>
+                </label>
+                {holidayHits > 0 && <p className="text-[11px] text-amber-700 font-semibold">⚠ Sau khi dời, có {holidayHits} request có Deadline rơi vào ngày nghỉ lễ. Hãy chỉnh lại sau khi nhân bản.</p>}
+                {dupPlan && dupPlan.grid.estimatedYears.length > 0 && <p className="text-[11px] text-amber-700 font-semibold">⚠ Lịch Panel năm {dupPlan.grid.estimatedYears.join(', ')} chưa được khai báo, mã tuần đang tạm tính.</p>}
+                <p className="text-[11px] text-slate-400">Dự án gốc không thay đổi. Người tham gia và Tên Phase được chép sang; bạn là người tạo dự án mới.</p>
+                {dupModal.error && <div className="p-2.5 bg-red-50 text-red-600 rounded-lg border border-red-200 font-semibold">{dupModal.error}</div>}
+                <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                  <button type="button" onClick={() => setDupModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">Hủy</button>
+                  <button type="submit" disabled={busy || !dupPlan} className="px-5 py-2 rounded-xl bg-[#004A52] text-white font-bold shadow disabled:opacity-50 flex items-center gap-1"><Copy size={13} /> Nhân bản</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ==================== MENU QUẢN TRỊ (ADMIN) ==================== */}
+      {isAdmin && <input ref={restoreInputRef} type="file" accept=".json,application/json" className="hidden" onChange={restoreData} />}
+      {isAdmin && adminMenu && (
+        <div className="fixed inset-0 z-40" onClick={() => setAdminMenu(null)}>
+          <div
+            role="menu" onClick={(e) => e.stopPropagation()}
+            className="fixed w-64 max-w-[calc(100vw-16px)] bg-white rounded-2xl shadow-2xl border border-slate-200 p-1.5 text-xs"
+            style={{ top: adminMenu.top, right: adminMenu.right }}
+          >
+            {[
+              { icon: Users, label: `Quản lý User (${users.length})`, hint: 'Thêm, khóa, phân quyền', run: () => { setUserFormError(''); setEditingUser(null); setShowUserModal(true); } },
+              { icon: CalendarDays, label: 'Lịch Panel & Ngày lễ', hint: 'Khai báo P%W% từng năm', run: openCalModal },
+              { icon: Clock, label: 'Audit Log', hint: 'Lịch sử thay đổi', run: () => setShowAudit(true) },
+              { icon: Download, label: 'Backup JSON', hint: 'Tải toàn bộ dữ liệu về máy', run: backupData, sep: true },
+              { icon: RefreshCw, label: 'Restore JSON', hint: 'Khôi phục từ file Backup', run: () => restoreInputRef.current && restoreInputRef.current.click() }
+            ].map((it) => (
+              <button
+                key={it.label} role="menuitem" disabled={busy}
+                onClick={() => { setAdminMenu(null); it.run(); }}
+                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left hover:bg-teal-50 disabled:opacity-50 ${it.sep ? 'mt-1 pt-3 border-t border-slate-100 rounded-t-none' : ''}`}
+              >
+                <it.icon size={15} className="text-[#007A86] shrink-0" />
+                <span className="min-w-0">
+                  <span className="font-bold text-slate-800 block">{it.label}</span>
+                  <span className="text-[10px] text-slate-400">{it.hint}</span>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
