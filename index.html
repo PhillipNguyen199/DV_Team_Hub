@@ -64,6 +64,20 @@
 <body>
   <div id="root"><div id="boot">Đang mở ứng dụng...</div></div>
 
+  <!-- Nếu sau 20 giây app vẫn chưa hiện (trình duyệt quá cũ, hoặc mạng chặn thư viện) thì báo rõ cho người dùng -->
+  <script>
+    setTimeout(function () {
+      var b = document.getElementById('boot');
+      if (!b) return;
+      b.innerHTML = '<div style="max-width:340px;padding:24px;line-height:1.7;text-align:left">'
+        + '<div style="font-weight:700;font-size:15px;margin-bottom:8px">Ứng dụng chưa mở được</div>'
+        + '1. Bấm tải lại trang.<br>'
+        + '2. Dùng Chrome hoặc Edge bản mới. iPhone cần iOS 16.4 trở lên.<br>'
+        + '3. Thử mạng khác (4G hoặc Wi‑Fi cá nhân), vì mạng công ty có thể chặn thư viện của app.<br>'
+        + 'Nếu vẫn không được, chụp màn hình này gửi Admin.</div>';
+    }, 20000);
+  </script>
+
   <script type="text/babel" data-type="module" data-presets="react">
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -71,7 +85,7 @@ import {
   PlusCircle, Search, Calendar, CheckCircle2, PlayCircle, Lock, Unlock, LogOut, Shield, Users,
   FolderPlus, Bell, X, Trash2, Edit3, Settings, Clock, ChevronRight, Check, KeyRound, Filter,
   Download, AlertTriangle, UserX, UserCheck, Save, Copy, User, Loader2, Mail, LogIn, RefreshCw,
-  Menu, List, CalendarDays, Archive, RotateCcw, ChevronDown
+  Menu, List, CalendarDays, Archive, RotateCcw, ChevronDown, MessageSquare
 } from 'lucide-react';
 import { initializeApp } from 'firebase/app';
 import {
@@ -652,6 +666,7 @@ function Dashboard({ me, authUser }) {
   const [adminMenu, setAdminMenu] = useState(null);     // vị trí menu "Quản trị" (null = đang đóng)
   const [dupModal, setDupModal] = useState(null);       // cửa sổ Nhân bản dự án
   const restoreInputRef = useRef(null);
+  const [createdInfo, setCreatedInfo] = useState(null);   // hộp "Báo cho người xử lý" sau khi tạo request
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState(null);
   const [navOpen, setNavOpen] = useState(false);        // Điện thoại: mở/đóng danh sách dự án
@@ -829,6 +844,13 @@ function Dashboard({ me, authUser }) {
     const list = tasks.filter((t) => t.projectId === pid);
     return { done: list.filter((t) => t.isCompleted).length, total: list.length };
   };
+
+  // Số việc chưa xong đang giao cho tôi, theo từng dự án (hiện trên sidebar)
+  const myOpenByProject = useMemo(() => {
+    const map = {};
+    tasks.forEach((t) => { if (t.handlerId === me.id && !t.isCompleted) map[t.projectId] = (map[t.projectId] || 0) + 1; });
+    return map;
+  }, [tasks, me.id]);
 
   const getBarColor = (task, metrics) => {
     if (task.isCompleted) return 'bg-emerald-600 border-emerald-700';
@@ -1165,6 +1187,31 @@ function Dashboard({ me, authUser }) {
   })();
   const holidayNote = (iso) => (iso && panel.holidays[iso] ? `${formatShortDate(iso)} là ngày nghỉ lễ (${panel.holidays[iso]}).` : '');
 
+  // ---------------- BÁO VIỆC QUA TEAMS / EMAIL ----------------
+  // App không tự gửi được tin nhắn. Các nút dưới đây mở Teams / Outlook với người nhận và nội dung điền sẵn,
+  // người dùng chỉ cần bấm Gửi. Link trong tin mở thẳng request đó trong app.
+  const requestLink = (code) => `${window.location.origin}${window.location.pathname}?req=${encodeURIComponent(code)}`;
+  const buildNotice = (t, toUser, isNew) => {
+    const proj = projects.find((p) => p.id === t.projectId);
+    const due = t.deadlineDate ? `Deadline: ${formatFullVNDate(t.deadlineDate)}` : 'Chưa có Deadline';
+    const head = isNew ? `Tôi vừa giao bạn ${t.code}: ${t.name}.` : `Về ${t.code}: ${t.name}.`;
+    const text = `[DV Team Hub] ${head} ${due}.${proj ? ` Dự án: ${proj.name}.` : ''} Xem chi tiết: ${requestLink(t.code)}`;
+    const email = String(toUser?.email || '').trim();
+    return {
+      text, email,
+      teams: email ? `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(email)}&message=${encodeURIComponent(text)}` : '',
+      mail: email ? `mailto:${email}?subject=${encodeURIComponent(`[DV Team Hub] ${t.code}: ${t.name}`)}&body=${encodeURIComponent(text)}` : ''
+    };
+  };
+  const copyText = async (text, okMsg) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      notify('Đã sao chép', okMsg, 'success');
+    } catch (err) {
+      window.prompt('Sao chép nội dung dưới đây:', text);
+    }
+  };
+
   const handleCreateTask = async (e) => {
     e.preventDefault();
     if (!newTask.name.trim()) return setNewTask({ ...newTask, error: 'Vui lòng nhập tên công việc.' });
@@ -1188,6 +1235,8 @@ function Dashboard({ me, authUser }) {
     if (res && res.code) {
       setShowTaskModal(false);
       notify(`Đã tạo [${res.code}]`, `"${data.name}" → Người xử lý: ${getUserById(data.handlerId).name}.`, 'success');
+      // Giao cho người khác -> gợi ý báo ngay qua Teams / email
+      if (data.handlerId !== me.id) setCreatedInfo({ ...data, code: res.code });
     }
   };
 
@@ -1206,6 +1255,24 @@ function Dashboard({ me, authUser }) {
     setDetailId(task.id);
     setDraft(pickEditable(task));
   };
+  // Mở app bằng link có ?req=REQ-014 -> tự chuyển tới dự án và mở request đó
+  const deepLinkDone = useRef(false);
+  useEffect(() => {
+    if (deepLinkDone.current || !allLoaded) return;
+    deepLinkDone.current = true;
+    const code = (new URLSearchParams(window.location.search).get('req') || '').trim().toUpperCase();
+    if (!code) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    const t = tasks.find((x) => String(x.code || '').toUpperCase() === code);
+    if (!t) { notify('Không tìm thấy request', `${code} không tồn tại hoặc đã bị xóa.`, 'error'); return; }
+    const proj = projects.find((p) => p.id === t.projectId);
+    if (proj) {
+      setProjectScope(proj.archived ? 'ARCHIVED' : myProjectIds.has(proj.id) ? 'MY' : 'ALL');
+      setSelectedProjectId(proj.id);
+    }
+    openDetail(t);
+  }, [allLoaded]);
+
   const isDirty = Boolean(detailTask && draft && EDITABLE_FIELDS.some((k) => String(draft[k] ?? '') !== String(detailTask[k] ?? '')));
   const draftError = !draft
     ? ''
@@ -1237,6 +1304,15 @@ function Dashboard({ me, authUser }) {
     }
   };
 
+  // Sau khi chính mình vừa ghi xong, lấy lại phiên bản mới nhất của bản ghi.
+  // Nếu không, lần "Lưu thay đổi" kế tiếp trong cùng cửa sổ sẽ bị báo nhầm là "người khác đã sửa".
+  const rememberFresh = async (kind, id) => {
+    try {
+      const s = await getDoc(doc(db, kind, id));
+      if (s.exists()) openedVersions.current[`${kind}/${id}`] = version(s.data().updatedAt);
+    } catch (err) { console.warn('Không lấy lại được phiên bản mới nhất:', err); }
+  };
+
   const toggleComplete = async (task) => {
     if (!canEditTask(task)) return;
     remember('tasks', task);
@@ -1248,6 +1324,7 @@ function Dashboard({ me, authUser }) {
       }),
       done ? 'Đã hoàn thành' : 'Đã mở lại', `[${task.code}] ${task.name}`
     );
+    if (ok) await rememberFresh('tasks', task.id);
     if (ok && draft) setDraft({ ...draft, stage: done ? 'Completed' : 'In Progress' });
   };
 
@@ -1276,6 +1353,7 @@ function Dashboard({ me, authUser }) {
     const res = await run(() => createTaskDoc(data));
     if (res && res.code) {
       notify('Đã nhân bản', `Đã tạo [${res.code}] từ [${task.code}].`, 'success');
+      await rememberFresh('tasks', res.id);
       setDetailId(res.id);
       setDraft(pickEditable(data));
     }
@@ -1527,6 +1605,7 @@ function Dashboard({ me, authUser }) {
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
       if (adminMenu) return setAdminMenu(null);
+      if (createdInfo) return setCreatedInfo(null);
       if (deleteUserData) return setDeleteUserData(null);
       if (dupModal) return setDupModal(null);
       if (showAudit) return setShowAudit(false);
@@ -1651,7 +1730,12 @@ function Dashboard({ me, authUser }) {
                   <div className="bg-[#FFD61F] h-full transition-all duration-300" style={{ width: `${pct}%` }} />
                 </div>
                 <div className="flex justify-between text-[10px] text-teal-200/80">
-                  <span>{info.total} request</span>
+                  <span className="flex items-center gap-1.5">
+                    {info.total} request
+                    {myOpenByProject[proj.id] > 0 && (
+                      <span className="px-1.5 py-0.5 rounded-full bg-[#FFD61F] text-[#004A52] font-extrabold" title="Số request chưa hoàn thành đang giao cho bạn">Của tôi: {myOpenByProject[proj.id]}</span>
+                    )}
+                  </span>
                   <span className="font-bold text-white">Xong {info.done}/{info.total}{info.total > 0 && ` (${pct}%)`}</span>
                 </div>
               </div>
@@ -2343,6 +2427,25 @@ function Dashboard({ me, authUser }) {
                   <div className="p-2.5 bg-red-50 text-red-600 rounded-lg border border-red-200 font-semibold">{draftError}</div>
                 )}
 
+                {(() => {
+                  // Người cần báo: người xử lý; nếu chính tôi là người xử lý thì báo lại người yêu cầu
+                  const otherId = detailTask.handlerId !== me.id ? detailTask.handlerId : detailTask.requesterId !== me.id ? detailTask.requesterId : '';
+                  const other = otherId ? usersById[otherId] : null;
+                  const n = buildNotice(detailTask, other, false);
+                  return (
+                    <div className="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                      <span className="font-semibold text-slate-600 mr-1">{other && n.email ? `Nhắc ${other.name}:` : 'Chia sẻ request:'}</span>
+                      {other && n.email && (
+                        <>
+                          <a href={n.teams} target="_blank" rel="noopener noreferrer" className="px-2.5 py-1.5 rounded-lg bg-[#004A52] text-white font-bold inline-flex items-center gap-1"><MessageSquare size={12} /> Nhắn Teams</a>
+                          <a href={n.mail} className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold inline-flex items-center gap-1"><Mail size={12} /> Gửi email</a>
+                        </>
+                      )}
+                      <button type="button" onClick={() => copyText(requestLink(detailTask.code), `Link mở thẳng ${detailTask.code} đã nằm trong bộ nhớ tạm.`)} className="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold inline-flex items-center gap-1"><Copy size={12} /> Sao chép link</button>
+                    </div>
+                  );
+                })()}
+
                 <div className="text-[10px] text-slate-400 leading-relaxed">
                   Tạo bởi <strong>{creator.name}</strong>{detailTask.createdAt && ` lúc ${formatTimestamp(detailTask.createdAt)}`}
                   {detailTask.updatedBy && (<> • Cập nhật lần cuối: <strong>{updater.name}</strong>{detailTask.updatedAt && ` lúc ${formatTimestamp(detailTask.updatedAt)}`}</>)}
@@ -3008,6 +3111,38 @@ function Dashboard({ me, authUser }) {
                   <button type="submit" disabled={busy || !dupPlan} className="px-5 py-2 rounded-xl bg-[#004A52] text-white font-bold shadow disabled:opacity-50 flex items-center gap-1"><Copy size={13} /> Nhân bản</button>
                 </div>
               </form>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ==================== HỘP: BÁO CHO NGƯỜI XỬ LÝ SAU KHI TẠO REQUEST ==================== */}
+      {createdInfo && (() => {
+        const handler = getUserById(createdInfo.handlerId);
+        const n = buildNotice(createdInfo, handler, true);
+        return (
+          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget) setCreatedInfo(null); }}>
+            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden text-xs">
+              <div className="bg-[#004A52] text-white p-4 flex items-center justify-between">
+                <h3 className="text-sm font-bold flex items-center gap-2"><CheckCircle2 size={16} className="text-[#FFD61F]" /> Đã tạo {createdInfo.code}</h3>
+                <button onClick={() => setCreatedInfo(null)} aria-label="Đóng" className="p-1 hover:bg-white/10 rounded-lg"><X size={16} /></button>
+              </div>
+              <div className="p-5 space-y-3">
+                <p className="text-slate-700">Báo cho <strong>{handler.name}</strong> biết? App không tự gửi tin nhắn: nút dưới đây mở Teams hoặc Outlook với nội dung điền sẵn, bạn chỉ cần bấm <strong>Gửi</strong>.</p>
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 break-words leading-relaxed">{n.text}</div>
+                {n.email ? (
+                  <div className="grid grid-cols-2 gap-2">
+                    <a href={n.teams} target="_blank" rel="noopener noreferrer" onClick={() => setCreatedInfo(null)} className="py-2.5 rounded-xl bg-[#004A52] hover:bg-[#006069] text-white font-bold flex items-center justify-center gap-1.5"><MessageSquare size={14} /> Nhắn Teams</a>
+                    <a href={n.mail} onClick={() => setCreatedInfo(null)} className="py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold flex items-center justify-center gap-1.5"><Mail size={14} /> Gửi email</a>
+                  </div>
+                ) : (
+                  <p className="text-amber-700 font-semibold">Hồ sơ của {handler.name} chưa có email nên không mở được Teams / Outlook. Hãy sao chép nội dung và gửi thủ công.</p>
+                )}
+                <div className="flex items-center justify-between pt-1">
+                  <button type="button" onClick={() => copyText(n.text, 'Nội dung thông báo đã nằm trong bộ nhớ tạm.')} className="font-bold text-[#007A86] hover:underline flex items-center gap-1"><Copy size={12} /> Sao chép nội dung</button>
+                  <button type="button" onClick={() => setCreatedInfo(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">Để sau</button>
+                </div>
+              </div>
             </div>
           </div>
         );
