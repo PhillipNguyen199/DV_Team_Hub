@@ -2,8 +2,13 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WORLDPANEL – Data Validation Team Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#004A52" />
+  <title>DV Team Hub – Worldpanel</title>
+
+  <!-- Logo trên tab trình duyệt & icon khi "Thêm vào màn hình chính" trên điện thoại -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIzMTYgMTg4IDM5MiAzOTIiPjxkZWZzPjxzdHlsZT4gLmNscy0xIHsgZmlsbDogdXJsKCNsaW5lYXItZ3JhZGllbnQtMik7IH0gLmNscy0yIHsgZmlsbDogdXJsKCNsaW5lYXItZ3JhZGllbnQpOyBvcGFjaXR5OiAuNTsgfSA8L3N0eWxlPjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyLWdyYWRpZW50IiB4MT0iLTE1Ni43IiB5MT0iNTAzLjA3IiB4Mj0iLTE5LjIxIiB5Mj0iMjY0LjkzIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDE3IDMyNS4xOCkgcm90YXRlKDExMS40OSkgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMGE3YjciLz48c3RvcCBvZmZzZXQ9Ii4zNCIgc3RvcC1jb2xvcj0iIzAxYTliOCIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMDZiMWJmIi8+PHN0b3Agb2Zmc2V0PSIuNzEiIHN0b3AtY29sb3I9IiMxMGMwY2EiLz48c3RvcCBvZmZzZXQ9Ii44NiIgc3RvcC1jb2xvcj0iIzFjZDRkOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJkZWVlZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJlZWZlZSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQtMiIgeDE9IjM5OS40OCIgeTE9IjM4NCIgeDI9IjY5NC45IiB5Mj0iMzg0IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLDEsMCwwKSIgeGxpbms6aHJlZj0iI2xpbmVhci1ncmFkaWVudCIvPjwvZGVmcz48cmVjdCBjbGFzcz0iY2xzLTIiIHg9IjI2Ny45OCIgeT0iMzQxLjg4IiB3aWR0aD0iMjc3LjEiIGhlaWdodD0iODQuMjMiIHJ4PSI0Mi4xMiIgcnk9IjQyLjEyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MTQuOTMgLTEzNC45Mykgcm90YXRlKDY4LjUxKSIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY2OC4yMiwyNTUuMDhjLTIxLjU1LTguNDktNDYuMTMsMi4yMS01NC42MiwyMy43NmwtMzEuMzIsNzkuNTYtMjkuMzItNzQuNDdjLTMuMjUtMTIuNjgtMTIuMjctMjMuNzItMjUuMzEtMjguODZoMGMtNC42Ni0xLjg0LTkuNDYtMi43Mi0xNC4yMS0yLjg1LS40OC0uMDItLjk2LS4wMy0xLjQ0LS4wMy0uNDgsMC0uOTYuMDEtMS40NC4wMy00Ljc1LjEzLTkuNTUsMS4wMS0xNC4yMSwyLjg1aDBjLTEzLjA0LDUuMTMtMjIuMDcsMTYuMTctMjUuMzEsMjguODZsLTY4LjY0LDE3NC4zN2MtOC40OCwyMS41NSwyLjIxLDQ2LjEzLDIzLjc2LDU0LjYyaDBjMjEuNTUsOC40OSw0Ni4xMy0yLjIxLDU0LjYyLTIzLjc2bDMxLjIzLTc5LjMzLDI5LjgzLDc1Ljc3YzMuNTYsMTIuMDMsMTIuMzgsMjIuNCwyNC44OSwyNy4zMmgwYzQuNTgsMS44LDkuMjgsMi42OSwxMy45NSwyLjg0LjU0LjAyLDEuMDcuMDMsMS42MS4wNC41NCwwLDEuMDgtLjAxLDEuNjEtLjA0LDQuNjctLjE1LDkuMzctMS4wNCwxMy45NS0yLjg0aDBjMTIuNTEtNC45MywyMS4zMy0xNS4yOSwyNC44OS0yNy4zMmw2OS4yNS0xNzUuOWM4LjQ4LTIxLjU1LTIuMjEtNDYuMTMtMjMuNzYtNTQuNjJaIi8+PC9zdmc+" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
 
   <!--
   =====================================================================
@@ -35,6 +40,25 @@
     body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
     #boot { min-height: 100vh; display: flex; align-items: center; justify-content: center;
             background: linear-gradient(135deg, #004A52, #007A86); color: #fff; font-size: 13px; }
+
+    /* Chiều cao toàn màn hình, tính đúng cả khi thanh địa chỉ của điện thoại ẩn/hiện */
+    .app-h { height: 100vh; height: 100dvh; }
+
+    /* Cột trái của bảng Gantt: rộng trên laptop, hẹp trên điện thoại */
+    .gantt { --lw: 380px; }
+    .gantt-left { width: var(--lw); flex-shrink: 0; }
+
+    /* Ngày nằm ngoài thời gian dự án: nền gạch chéo nhạt */
+    .day-off { background-image: repeating-linear-gradient(135deg, rgba(100,116,139,.13) 0 4px, transparent 4px 8px); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+
+    @media (max-width: 767px) {
+      .gantt { --lw: 200px; }
+      /* iPhone tự phóng to trang khi ô nhập có chữ nhỏ hơn 16px */
+      input, select, textarea { font-size: 16px !important; }
+    }
   </style>
 </head>
 <body>
@@ -46,7 +70,8 @@ import { createRoot } from 'react-dom/client';
 import {
   PlusCircle, Search, Calendar, CheckCircle2, PlayCircle, Lock, Unlock, LogOut, Shield, Users,
   FolderPlus, Bell, X, Trash2, Edit3, Settings, Clock, ChevronRight, Check, KeyRound, Filter,
-  Download, AlertTriangle, UserX, UserCheck, Save, Copy, User, Loader2, Mail, LogIn, RefreshCw
+  Download, AlertTriangle, UserX, UserCheck, Save, Copy, User, Loader2, Mail, LogIn, RefreshCw,
+  Menu, List, CalendarDays
 } from 'lucide-react';
 import { initializeApp } from 'firebase/app';
 import {
@@ -78,6 +103,10 @@ const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true })
 const secondaryApp = initializeApp(firebaseConfig, 'secondary');
 const secondaryAuth = initializeAuth(secondaryApp, { persistence: inMemoryPersistence });
 
+// --- LOGO WORLDPANEL (file SVG chính thức, chỉ cắt sát viền, không chỉnh sửa hình) ---
+const LOGO_LOCKUP_WHITE = 'data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSI2NCAyNzYgODk4IDIxNiI+PGRlZnM+PHN0eWxlPiAuY2xzLTEgeyBmaWxsOiB1cmwoI2xpbmVhci1ncmFkaWVudC0yKTsgfSAuY2xzLTIgeyBmaWxsOiB1cmwoI2xpbmVhci1ncmFkaWVudCk7IG9wYWNpdHk6IC41OyB9IC5jbHMtMyB7IGZpbGw6ICNmZmY7IH0gPC9zdHlsZT48bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudCIgeDE9Ii0xOTEwLjM1IiB5MT0iNDA1LjM0IiB4Mj0iLTE4NDEuNjEiIHkyPSIyODYuMjgiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTkwMi40IDE5NjQuNzMpIHJvdGF0ZSgxMTEuNDkpIHNjYWxlKDEgLTEpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDBhN2I3Ii8+PHN0b3Agb2Zmc2V0PSIuMzQiIHN0b3AtY29sb3I9IiMwMWE5YjgiLz48c3RvcCBvZmZzZXQ9Ii41NCIgc3RvcC1jb2xvcj0iIzA2YjFiZiIvPjxzdG9wIG9mZnNldD0iLjcxIiBzdG9wLWNvbG9yPSIjMTBjMGNhIi8+PHN0b3Agb2Zmc2V0PSIuODYiIHN0b3AtY29sb3I9IiMxY2Q0ZDkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZGVlZWQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZWVmZWUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyLWdyYWRpZW50LTIiIHgxPSIxMDMuMDMiIHkxPSIzNDUuODEiIHgyPSIyNTAuNzMiIHkyPSIzNDUuODEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwwLDApIiB4bGluazpocmVmPSIjbGluZWFyLWdyYWRpZW50Ii8+PC9kZWZzPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTY5OS4xMiw0NjQuNDljMCwxMC40Ny03LjM5LDE0Ljk4LTE1LjY3LDE0Ljk4cy0xNS43LTQuNTItMTUuNy0xNC45OHYtMTUuMTJjMC0yLjQ2LDEuOTktNC40NSw0LjQ1LTQuNDVoLjA0YzIuNDYsMCw0LjQ1LDEuOTksNC40NSw0LjQ1djE0LjM0YzAsNS4zLDIuOTEsNy40Niw2Ljc3LDcuNDZzNi43Ny0yLjE1LDYuNzctNy40NnYtMTQuMzRjMC0yLjQ2LDEuOTktNC40NSw0LjQ1LTQuNDVzNC40NSwxLjk5LDQuNDUsNC40NXYxNS4xMloiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik03NjAuMDQsNDU3LjUxdjE3LjA1YzAsMi40Ni0xLjk5LDQuNDUtNC40NSw0LjQ1cy00LjQ1LTEuOTktNC40NS00LjQ1di0xNC4xOGMwLTQuNzktMi40My03LjQyLTYuNDctNy40MnMtNy4wMSwyLjUtNy4wMSw3LjQ5djE0LjExYzAsMi40Ni0xLjk5LDQuNDUtNC40NSw0LjQ1aC0uMDNjLTIuNDYsMC00LjQ1LTEuOTktNC40NS00LjQ1di0xNC4xOGMwLTQuNzktMi40LTcuNDItNi40Ny03LjQyLTMuODMsMC03LjAxLDIuNS03LjAxLDcuNDl2MTQuMTFjMCwyLjQ2LTEuOTksNC40NS00LjQ1LDQuNDVoLS4wM2MtMi40NiwwLTQuNDUtMS45OS00LjQ1LTQuNDV2LTI1LjMxYzAtMi40LDEuOTUtNC4zNCw0LjM0LTQuMzRzNC4zNSwxLjk1LDQuMzUsNC4zNHYuMTJjMi4zNi0zLjUyLDUuOTgtNC43OSw5Ljc1LTQuNzksNC43OSwwLDguNzIsMi4xNSwxMC45NSw1LjY4LDIuNTYtNC4yMSw2LjkxLTUuNjgsMTEuMjUtNS42OCw3LjgsMCwxMy4wNyw1LjIzLDEzLjA3LDEyLjkzIi8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNzczLjY3LDQ1OC45MmgxNC42N2MtLjgyLTQuMjQtMy4zOS02LjY0LTcuMjItNi42NC00LjIxLDAtNi42NywyLjUzLTcuNDYsNi42NE03OTcuMzEsNDYydi4wM2MwLDEuNjUtMS4zNSwyLjk4LTMsMi45OGgtMjAuNjdjLjk2LDQuNzksNC4zMSw2Ljg3LDguNTIsNi44NywxLjk3LDAsNC4wNi0uNTUsNS45NS0xLjU1LDEuNTQtLjgxLDMuNDMtLjU0LDQuNi43NWwuMjEuMjNjMS42NiwxLjgzLDEuMTQsNC43My0xLjA2LDUuODctMi45OSwxLjU2LTYuNDIsMi4yOS0xMC4yMiwyLjI5LTEwLjE2LDAtMTcuMjEtNi45MS0xNy4yMS0xNy4zNHM2Ljg0LTE3LjU1LDE2Ljc2LTE3LjU1LDE2LjA4LDcuMDgsMTYuMTEsMTcuNDEiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik04MjQuNCw0NDkuMTR2LjA2Yy0uMzYsMi4yMi0yLjM5LDMuNzktNC42MywzLjU1LS41MS0uMDYtMS4wMi0uMDktMS41LS4wOS00LjE0LDAtNi45OCwyLjk3LTYuOTgsNy44OXYxNC4zOGMwLDIuNDYtMiw0LjQ2LTQuNDYsNC40NnMtNC40Ni0yLTQuNDYtNC40NnYtMjUuODRjMC0yLjMzLDEuODktNC4yMiw0LjIxLTQuMjJoLjIyYzIuMzMsMCw0LjIyLDEuODksNC4yMiw0LjIyLDIuMDktMy4xMSw1LjI3LTQuNTIsOS4zNC00LjUyaC4yMWMyLjQuMDMsNC4yLDIuMTksMy44Myw0LjU2Ii8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNODM0LjgxLDQ2Mi4wM2MwLDUuMDYsMy4zMiw5LjEzLDguNTUsOS4xM3M4LjU1LTMuOSw4LjU1LTkuMTMtMy40NS05LjEzLTguNTUtOS4xMy04LjU1LDQuMDctOC41NSw5LjEzTTg1Niw0NzkuNGgwYy0yLjQxLDAtNC4zNi0xLjk1LTQuMzYtNC4zNnYtLjA4Yy0yLjE1LDIuNjctNS4zNyw0LjUxLTkuOTIsNC41MS05LjEzLDAtMTYuMDQtNy40OS0xNi4wNC0xNy40NHM2LjkxLTE3LjQ1LDE2LjA0LTE3LjQ1YzQuNTUsMCw3LjczLDEuODUsOS45Miw0LjU1LDAtMi4zNywxLjkyLTQuMjksNC4yOS00LjI5aC4xNWMyLjM3LDAsNC4yOSwxLjkyLDQuMjksNC4yOXYyNS45MWMwLDIuNDEtMS45NSw0LjM2LTQuMzYsNC4zNiIvPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTg4NS45Nyw0NTMuNDFoLTYuNDd2MTIuMTFjMCw0LjE0LDIuMTksNS42NCw0Ljk2LDUuNjQuOTgsMCwxLjk5LS4yMywyLjk4LS41OCwxLjk0LS42OSw0LjA4LjE5LDQuOTYsMi4wNS45NSwyLjAyLjA3LDQuNDUtMS45Nyw1LjM0LTIuMS45Mi00LjUsMS41LTcuNDMsMS41LTguMjEsMC0xMi40Mi00LjY1LTEyLjQyLTEzLjI0di0xMi44M2gtMi40M2MtMi4xOSwwLTMuOTctMS43OC0zLjk3LTMuOTdzMS43OC0zLjk3LDMuOTctMy45N2gyLjQzdi04LjEyYzAtMi40NiwyLTQuNDYsNC40Ni00LjQ2czQuNDYsMiw0LjQ2LDQuNDZ2OC4xMmg2LjQ3YzIuMTksMCwzLjk3LDEuNzgsMy45NywzLjk3cy0xLjc4LDMuOTctMy45NywzLjk3Ii8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNOTAzLjUxLDQ2Mi4wM2MwLDUuMzcsMy43Niw5LjEzLDguNzksOS4xM3M4LjgzLTMuNzYsOC44My05LjEzLTMuOC05LjEzLTguODMtOS4xMy04Ljc5LDMuNzYtOC43OSw5LjEzTTkzMC4yNSw0NjIuMDNjMCw5Ljk5LTcuNjMsMTcuNDUtMTcuOTYsMTcuNDVzLTE3Ljg5LTcuNDYtMTcuODktMTcuNDUsNy41OS0xNy40NSwxNy44OS0xNy40NSwxNy45Niw3LjQ2LDE3Ljk2LDE3LjQ1Ii8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNOTU3LjU3LDQ0OS4zbC0uMDIuMTFjLS4zNSwyLjM1LTIuNDksMy45OC00Ljg1LDMuNzYtLjQzLS4wNC0uODYtLjA2LTEuMjctLjA2LTQuMTQsMC02Ljk4LDIuNTMtNi45OCw3LjQ2djE0LjM4YzAsMi40Ny0yLDQuNDYtNC40Niw0LjQ2cy00LjQ2LTItNC40Ni00LjQ2di0yNS44NGMwLTIuMzUsMS45LTQuMjUsNC4yNS00LjI1aC4xNWMyLjM1LDAsNC4yNSwxLjksNC4yNSw0LjI1LDIuMDktMy4xMSw1LjI3LTQuNTIsOS4zNC00LjUyaC4wNmMyLjQ5LDAsNC4zNiwyLjI1LDMuOTksNC43MSIvPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTY2MC42OSw0MzcuNDljMC0yLjM5LTEuOTMtNC4zMi00LjMyLTQuMzJzLTQuMzIsMS45NC00LjMyLDQuMzJ2MjUuNThsLTI0LjItMjguMzljLS40NS0uNTMtMS4wMS0uOTEtMS42MS0xLjE2bC0uMS0uMDRjLS4yMS0uMDgtLjQzLS4xNS0uNjUtLjJsLS4yNi0uMDQtLjU0LS4wNS0uMTctLjAyLS4yNC4wMi0uMzguMDQtLjU1LjEyLS4xOS4wNmMtLjI0LjA4LS40Ni4xNy0uNjguMjlsLS4wNC4wMmMtMS4zNC43My0yLjI2LDIuMTQtMi4yNiwzLjc4djM3LjMxYzAsMi4zOSwxLjkzLDQuMzIsNC4zMiw0LjMyczQuMzItMS45Myw0LjMyLTQuMzJ2LTI1LjYybDI0LjI0LDI4LjQzLjExLjExLjQyLjM5LjI2LjIyLjUuMy4yNi4xNGMuMjEuMDkuNDQuMTYuNjYuMjJsLjE3LjA1Yy4yOS4wNi41OS4wOS44OS4wOWgwYy4yNywwLC41NC0uMDMuODEtLjA4bC4yOC0uMDcuNDktLjE1LjMtLjE0LjQxLS4yMi4zLS4yMS4yMS0uMTUuMTEtLjEyLjMyLS4zMy4yNi0uMzEuMjItLjM2LjItLjM2LjE1LS4zOS4xMy0uNDEuMDctLjQuMDUtLjQ1LjAyLS4xN3YtMzcuMzFaIi8+PHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNTYwLjAyLDQ2OS4yYzAsMy43NCwyLjQ4LDYuNTYsNi4xNyw2LjU2czYuMTctMi45Nyw2LjE3LTYuNTYtMi4zMy02LjU2LTYuMTctNi41Ni02LjE3LDIuODItNi4xNyw2LjU2TTU3Ni45Niw0NjkuMmMwLDYuMjYtNC41MSwxMC43Ni0xMC4yMywxMC43Ni0yLjkxLDAtNS0xLjE3LTYuNDEtMi45N3YyLjQ0aC00LjQ2di0zMC43Nmg0LjQ2djEyLjczYzEuNDEtMS43OSwzLjUtMi45Nyw2LjQxLTIuOTcsNS43MiwwLDEwLjIzLDQuNTEsMTAuMjMsMTAuNzciLz48cG9seWdvbiBjbGFzcz0iY2xzLTMiIHBvaW50cz0iNTg1LjM5IDQ4OC4xIDU4MC40MyA0ODguMSA1ODcuNzYgNDc1LjIyIDU3OC42OCA0NTguOTYgNTgzLjcgNDU4Ljk2IDU5MC4yOCA0NzAuNzEgNTk2LjYyIDQ1OC45NiA2MDEuNTMgNDU4Ljk2IDU4NS4zOSA0ODguMSIvPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTcwNC42OSwzNTcuNzZjMC05LjQtNi4xLTE2Ljk2LTE1Ljg5LTE2Ljk2LTcuMzYsMC0xMi44Nyw0LjQ1LTE0LjkzLDExLjA0LS41NywxLjgzLS44OSwzLjgyLS44OSw1Ljkzcy4zMiw0LjEuODksNS45M2MyLjA2LDYuNTksNy41NywxMS4wNCwxNC45MywxMS4wNCw5Ljc5LDAsMTUuODktNy41NiwxNS44OS0xNi45N003MjEuNzIsMzU3Ljc2YzAsMTguNDktMTIuODQsMzIuNDEtMjkuOCwzMi40MS04LjIyLDAtMTQuMDQtMy4yMS0xOC4wNS03LjkzdjIzLjcyYzAsNC40NC0zLjcxLDguMDUtOC4yOSw4LjA1aC0uMDNjLS41MywwLTEuMDUtLjA2LTEuNTYtLjE1aC0uMDhzLS4zMS0uMDktLjMxLS4wOWMtMy42Mi0uODYtNi4zMS00LjAzLTYuMzEtNy44di03Mi42OWMwLTQuNDQsMy43MS04LjA1LDguMjktOC4wNXM4LjI5LDMuNiw4LjI5LDguMDV2LjExYzQtNC43Nyw5Ljc5LTguMDIsMTcuOTgtOC4wMiwxNy4wMywwLDI5Ljg3LDEzLjkyLDI5Ljg3LDMyLjQxTTc3MC40NiwzNzEuOTJjNC4xOS0yLjk4LDYuNy04LjA4LDYuNy0xNC4xNiwwLTUuMjYtMS44OS05Ljc4LTUuMTItMTIuODQtMi43NC0yLjU5LTYuNDMtNC4xMi0xMC43Ny00LjEyLTkuNzIsMC0xNS44OSw3LjU2LTE1Ljg5LDE2Ljk2czYuMTYsMTYuOTcsMTUuODksMTYuOTdjMy41NSwwLDYuNjctMS4wMiw5LjE5LTIuODFNNzkyLjg1LDMzMy44aDB2NDguMTNjMCw0LjQ4LTMuNjMsOC4xLTguMSw4LjFzLTguMS0zLjYzLTguMS04LjF2LS4xNWMtNC4wMSw0Ljk1LTkuOTgsOC4zOC0xOC40Myw4LjM4aDBjLTIuMzgsMC00LjY5LS4yOC02Ljg4LS44MS0xMy40NC0zLjIxLTIyLjkyLTE1LjcxLTIyLjkyLTMxLjZzOS40OC0yOC4zOSwyMi45Mi0zMS42YzIuMi0uNTMsNC41LS44MSw2Ljg4LS44MWgwYzguNDUsMCwxNC4zNiwzLjQzLDE4LjQzLDguNDUsMC00LjM5LDMuNTYtNy45Niw3Ljk2LTcuOTZoLjI4YzQuNCwwLDcuOTYsMy41Niw3Ljk2LDcuOTZNOTE1LjM4LDM1MS45OGMtMS41Mi03Ljg4LTYuMjktMTIuMzMtMTMuNDEtMTIuMzMtNy44MiwwLTEyLjM5LDQuNy0xMy44NSwxMi4zM2gyNy4yNlpNOTMyLjA0LDM1Ny43di4wNmMwLDMuMDYtMi41Miw1LjUzLTUuNTgsNS41M2gtMzguMzljMS43OCw4LjksOC4wMSwxMi43OCwxNS44MiwxMi43OCwzLjYyLDAsNy40NC0uOTksMTAuOTEtMi44LDIuOTctMS41NCw2LjU5LTEsOC44NCwxLjQ4LDMuMjUsMy41NiwyLjE3LDkuMjMtMi4xNCwxMS40LTUuNDYsMi43NC0xMS42OSw0LjAzLTE4LjU2LDQuMDMtMTguODgsMC0zMS45Ny0xMi44NC0zMS45Ny0zMi4yMnMxMi43MS0zMi42LDMxLjE0LTMyLjYsMjkuODcsMTMuMTYsMjkuOTMsMzIuMzVNOTQ5LjMyLDI5OC42NmMtNC41OCwwLTguMjksMy43MS04LjI5LDguMjl2NzQuOTJjMCw0LjU4LDMuNzEsOC4yOSw4LjI5LDguMjlzOC4yOS0zLjcxLDguMjktOC4yOXYtNzQuOTJjMC00LjU4LTMuNzEtOC4yOS04LjI5LTguMjlNNjMwLjIzLDM1Ny43NmMwLTEuODktLjI1LTMuNjgtLjcxLTUuMzQtMS45MS02LjkyLTcuNTUtMTEuNjItMTUuMTgtMTEuNjItOS43MiwwLTE1Ljg4LDcuNTYtMTUuODgsMTYuOTZzNi4xNiwxNi45NywxNS44OCwxNi45N2M3LjYzLDAsMTMuMjctNC43MSwxNS4xOC0xMS42Mi40Ni0xLjY3LjcxLTMuNDUuNzEtNS4zNE02NDUuOTIsMzA1LjJjLjEyLjU3LjE5LDEuMTUuMTksMS43NnY3NC45MmMwLDQuNTgtMy43MSw4LjI5LTguMjksOC4yOXMtOC4yMi0zLjY1LTguMjktOC4xN2MtNCw0LjgzLTkuOTEsOC4xNy0xOC4yNCw4LjE3LTE2Ljk3LDAtMjkuOC0xMy45Mi0yOS44LTMyLjQxczEyLjg0LTMyLjQxLDI5LjgtMzIuNDFjOC4yNiwwLDE0LjExLDMuMjQsMTguMTEsOC4wN3YtMjguMDljMC00LjU2LDMuNy04LjI2LDguMjYtOC4yNnM4LjE4LDMuNjIsOC4yNSw4LjEyTTgzNy45LDMyNS4zNWMtNy4xMiwwLTEzLjk4LDIuMzktMTguNDcsOS4wMnYtLjcyYzAtNC41OC0zLjcxLTguMjktOC4yOS04LjI5cy04LjI5LDMuNzEtOC4yOSw4LjI5djQ3Ljk0YzAsNC42OSwzLjgsOC40OSw4LjQ5LDguNDlzOC40OS0zLjgsOC40OS04LjQ5di0yNi4wNWMwLTkuNSw2LjA1LTE0LjI1LDEzLjMzLTE0LjI1LDcuNzQsMCwxMi4yOSw1LjAxLDEyLjI5LDE0LjExdjI2LjE4YzAsNC42OSwzLjgsOC40OSw4LjQ5LDguNDlzOC40OS0zLjgsOC40OS04LjQ5di0zMS42NGMwLTE0LjYzLTEwLjIxLTI0LjU5LTI0LjUyLTI0LjU5TTQyNS4zNSwyOTkuNjJjLTMuNTgsMC02LjcyLDIuMzgtNy42OCw1LjgzbC0xNy40OSw2Mi40My0xNy4xNC01OC44M2MtMS42My01LjU5LTYuNzUtOS40My0xMi41Ni05LjQzcy0xMC45NCwzLjg0LTEyLjU3LDkuNDNsLTE3LjE0LDU4LjgzLTE3LjM2LTYxLjk0Yy0xLjA1LTMuNzMtNC40NS02LjMxLTguMzItNi4zMWgtLjU2Yy01LjY1LDAtOS43LDUuNDQtOC4wOCwxMC44NWwyMC4yNSw2Ny44MmMxLjgyLDYuMTEsNy40NCwxMC4zLDEzLjgyLDEwLjNzMTEuOTgtNC4xOCwxMy44MS0xMC4yOGwxNS45OC01My4yNywxNS45OCw1My4yN2MxLjgzLDYuMSw3LjQ0LDEwLjI4LDEzLjgxLDEwLjI4czEyLTQuMTksMTMuODItMTAuM2wyMC4wNC02Ny4xMWMxLjcyLTUuNzYtMi42LTExLjU2LTguNjEtMTEuNTZNNTM5Ljk5LDMyNS4yMmgtLjRjLTcuNTgsMC0xMy41MSwyLjYxLTE3LjQsOC40MSwwLTQuMzQtMy41MS03Ljg1LTcuODUtNy44NWgtLjQyYy00LjMzLDAtNy44NSwzLjUyLTcuODUsNy44NXY0OC4xM2MwLDQuNTksMy43Miw4LjMxLDguMzEsOC4zMXM4LjMyLTMuNzIsOC4zMi04LjMxdi0yNi43OGMwLTkuMTgsNS4yOS0xNC43LDEzLTE0LjcuOSwwLDEuODUuMDYsMi44LjE2LDQuMTcuNDUsNy45NS0yLjQ4LDguNi02LjYybC4wMi0uMTFjLjctNC40MS0yLjY3LTguNDQtNy4xMy04LjQ5TTU3Mi40NCwzMDYuOTV2NzQuOTJjMCw0LjU4LTMuNzEsOC4yOS04LjI5LDguMjlzLTguMjktMy43MS04LjI5LTguMjl2LTc0LjkyYzAtNC41OCwzLjcxLTguMjksOC4yOS04LjI5czguMjksMy43MSw4LjI5LDguMjkiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik00NjQuNjgsMzc2LjIzYy0xMC42MSwwLTE4LjQ0LTcuOS0xOC40NC0xOC40N3M3LjgzLTE4LjQ3LDE4LjQ0LTE4LjQ3LDE4LjUxLDcuODksMTguNTEsMTguNDctNy44NiwxOC40Ny0xOC41MSwxOC40N000NjQuNjYsMzI1LjM1Yy0xOC42MiwwLTMyLjM1LDEzLjg1LTMyLjM1LDMyLjQxczEzLjczLDMyLjQxLDMyLjM1LDMyLjQxLDMyLjQ3LTEzLjg1LDMyLjQ3LTMyLjQxLTEzLjc5LTMyLjQxLTMyLjQ3LTMyLjQxIi8+PGc+PHJlY3QgY2xhc3M9ImNscy0yIiB4PSIzNy4yOCIgeT0iMzI0Ljc2IiB3aWR0aD0iMTM4LjU0IiBoZWlnaHQ9IjQyLjExIiByeD0iMjEuMDYiIHJ5PSIyMS4wNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzg5LjMgMTE5Ljk5KSByb3RhdGUoNjguNTEpIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjM3LjM5LDI4MS4zNmMtMTAuNzgtNC4yNC0yMy4wNiwxLjEtMjcuMzEsMTEuODhsLTE1LjY2LDM5Ljc4LTE0LjY2LTM3LjIzYy0xLjYyLTYuMzQtNi4xNC0xMS44Ni0xMi42Ni0xNC40M2gwYy0yLjMzLS45Mi00LjczLTEuMzYtNy4xLTEuNDItLjI0LS4wMS0uNDgtLjAxLS43Mi0uMDItLjI0LDAtLjQ4LDAtLjcyLjAyLTIuMzguMDYtNC43Ny41MS03LjEsMS40MmgwYy02LjUyLDIuNTctMTEuMDMsOC4wOS0xMi42NiwxNC40M2wtMzQuMzIsODcuMThjLTQuMjQsMTAuNzgsMS4xLDIzLjA2LDExLjg4LDI3LjMxaDBjMTAuNzgsNC4yNCwyMy4wNi0xLjEsMjcuMzEtMTEuODhsMTUuNjEtMzkuNjYsMTQuOTEsMzcuODhjMS43OCw2LjAyLDYuMTksMTEuMiwxMi40NSwxMy42NmgwYzIuMjkuOSw0LjY0LDEuMzQsNi45NywxLjQyLjI3LjAxLjU0LjAyLjgxLjAyLjI3LDAsLjU0LDAsLjgxLS4wMiwyLjMzLS4wOCw0LjY5LS41Miw2Ljk3LTEuNDJoMGM2LjI2LTIuNDYsMTAuNjYtNy42NCwxMi40NS0xMy42NmwzNC42Mi04Ny45NWM0LjI0LTEwLjc4LTEuMS0yMy4wNi0xMS44OC0yNy4zMVoiLz48L2c+PC9zdmc+'; // Logo đầy đủ, chữ trắng – dùng trên nền Deep Teal
+const LOGO_W = 'data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIzMjcgMjUwIDM3MCAyNjgiPjxkZWZzPjxzdHlsZT4gLmNscy0xIHsgZmlsbDogdXJsKCNsaW5lYXItZ3JhZGllbnQtMik7IH0gLmNscy0yIHsgZmlsbDogdXJsKCNsaW5lYXItZ3JhZGllbnQpOyBvcGFjaXR5OiAuNTsgfSA8L3N0eWxlPjxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyLWdyYWRpZW50IiB4MT0iLTE1Ni43IiB5MT0iNTAzLjA3IiB4Mj0iLTE5LjIxIiB5Mj0iMjY0LjkzIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDE3IDMyNS4xOCkgcm90YXRlKDExMS40OSkgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMGE3YjciLz48c3RvcCBvZmZzZXQ9Ii4zNCIgc3RvcC1jb2xvcj0iIzAxYTliOCIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMDZiMWJmIi8+PHN0b3Agb2Zmc2V0PSIuNzEiIHN0b3AtY29sb3I9IiMxMGMwY2EiLz48c3RvcCBvZmZzZXQ9Ii44NiIgc3RvcC1jb2xvcj0iIzFjZDRkOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJkZWVlZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJlZWZlZSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQtMiIgeDE9IjM5OS40OCIgeTE9IjM4NCIgeDI9IjY5NC45IiB5Mj0iMzg0IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLDEsMCwwKSIgeGxpbms6aHJlZj0iI2xpbmVhci1ncmFkaWVudCIvPjwvZGVmcz48cmVjdCBjbGFzcz0iY2xzLTIiIHg9IjI2Ny45OCIgeT0iMzQxLjg4IiB3aWR0aD0iMjc3LjEiIGhlaWdodD0iODQuMjMiIHJ4PSI0Mi4xMiIgcnk9IjQyLjEyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MTQuOTMgLTEzNC45Mykgcm90YXRlKDY4LjUxKSIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY2OC4yMiwyNTUuMDhjLTIxLjU1LTguNDktNDYuMTMsMi4yMS01NC42MiwyMy43NmwtMzEuMzIsNzkuNTYtMjkuMzItNzQuNDdjLTMuMjUtMTIuNjgtMTIuMjctMjMuNzItMjUuMzEtMjguODZoMGMtNC42Ni0xLjg0LTkuNDYtMi43Mi0xNC4yMS0yLjg1LS40OC0uMDItLjk2LS4wMy0xLjQ0LS4wMy0uNDgsMC0uOTYuMDEtMS40NC4wMy00Ljc1LjEzLTkuNTUsMS4wMS0xNC4yMSwyLjg1aDBjLTEzLjA0LDUuMTMtMjIuMDcsMTYuMTctMjUuMzEsMjguODZsLTY4LjY0LDE3NC4zN2MtOC40OCwyMS41NSwyLjIxLDQ2LjEzLDIzLjc2LDU0LjYyaDBjMjEuNTUsOC40OSw0Ni4xMy0yLjIxLDU0LjYyLTIzLjc2bDMxLjIzLTc5LjMzLDI5LjgzLDc1Ljc3YzMuNTYsMTIuMDMsMTIuMzgsMjIuNCwyNC44OSwyNy4zMmgwYzQuNTgsMS44LDkuMjgsMi42OSwxMy45NSwyLjg0LjU0LjAyLDEuMDcuMDMsMS42MS4wNC41NCwwLDEuMDgtLjAxLDEuNjEtLjA0LDQuNjctLjE1LDkuMzctMS4wNCwxMy45NS0yLjg0aDBjMTIuNTEtNC45MywyMS4zMy0xNS4yOSwyNC44OS0yNy4zMmw2OS4yNS0xNzUuOWM4LjQ4LTIxLjU1LTIuMjEtNDYuMTMtMjMuNzYtNTQuNjJaIi8+PC9zdmc+';             // Chỉ chữ "W" – dùng ở kích thước nhỏ
+
 // --- DANH SÁCH CÁC TEAM CỦA CÔNG TY ---
 const TEAMS = ['OP', 'CS', 'PD', 'PE', 'DV', 'PR', 'DQ', 'Management'];
 
@@ -87,11 +116,12 @@ const CATEGORIES = ['XML Scripting', 'Panelist Data', 'Webitem Banner', 'QC Vali
 const MARKETS = ['Vietnam', 'Indonesia', 'Malaysia', 'Thailand', 'Philippines', 'Singapore'];
 
 // =====================================================================
-// HÀM XỬ LÝ NGÀY THÁNG & LỊCH (4 week x 5 ngày làm việc, bỏ qua T7/CN)
+// HÀM XỬ LÝ NGÀY THÁNG (tuần làm việc Thứ Hai → Thứ Sáu, bỏ qua T7/CN)
 // =====================================================================
 const DAYS_PER_WEEK = 5;
 const WEEKS_PER_PERIOD = 4;
 const TOTAL_DAYS = DAYS_PER_WEEK * WEEKS_PER_PERIOD;
+const MAX_PROJECT_WEEKS = 53;
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const DAY_NAMES_VN = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
@@ -104,6 +134,7 @@ const addDays = (iso, n) => {
   return formatDateISO(d);
 };
 const diffDays = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+const isIsoDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && !Number.isNaN(new Date(v + 'T00:00:00').getTime());
 const formatShortDate = (iso) => {
   if (!iso) return '';
   const p = iso.split('-');
@@ -126,6 +157,13 @@ const nextWorkingDay = (iso) => {
   while (isWeekendIso(d)) d = addDays(d, 1);
   return d;
 };
+const prevWorkingDay = (iso) => {
+  let d = iso;
+  while (isWeekendIso(d)) d = addDays(d, -1);
+  return d;
+};
+// Thứ Hai của tuần chứa ngày đó
+const mondayOf = (iso) => addDays(iso, -((getDayOfWeek(iso) + 6) % 7));
 const buildWorkingDays = (startIso, count = TOTAL_DAYS) => {
   const list = [];
   if (!startIso) return list;
@@ -136,16 +174,6 @@ const buildWorkingDays = (startIso, count = TOTAL_DAYS) => {
   }
   return list;
 };
-const extractPeriodCode = (weekCode) => {
-  const m = String(weekCode || '').trim().toUpperCase().match(/^P(\d+)/);
-  return m ? `P${parseInt(m[1], 10)}` : '';
-};
-const getProjectWeekCodes = (proj) => {
-  const c = Array.isArray(proj?.weekCodes) ? proj.weekCodes : [];
-  return Array.from({length: Math.max(4, c.length)}, (_,i) => String(c[i] || '').trim().toUpperCase());
-};
-const nextWeekCode = (c) => { const m = String(c || '').match(/^P(\d+)W([1-4])$/i); if (!m) return ''; const p = +m[1], w = +m[2]; return w < 4 ? `P${p}W${w+1}` : `P${p === 13 ? 1 : p+1}W1`; };
-const getWeekLabel = (code, idx) => code || `Week ${idx + 1}`;
 const makeInitials = (name) => {
   const w = String(name || '').trim().split(/\s+/).filter(Boolean);
   if (w.length === 0) return 'US';
@@ -157,38 +185,147 @@ const codeNumber = (code) => {
   return Number.isFinite(n) ? n : 0;
 };
 
-// Lưới lịch 20 cột của 1 dự án
-const buildCalendarGrid = (project, today) => {
-  if (!project) return { startIso: '', endIso: '', weeks: [], days: [] };
-  const codes = getProjectWeekCodes(project);
-  const workDays = buildWorkingDays(project.startDate || today, codes.length * DAYS_PER_WEEK);
+// =====================================================================
+// LỊCH PANEL THEO NĂM
+// Mỗi năm chỉ cần 2 thông tin:
+//   start      = ngày Thứ Hai của P1W1
+//   leapPeriod = Period có tuần thứ 5 (năm 53 tuần). 0 = năm bình thường 13 Period x 4 tuần.
+// Số liệu dưới đây lấy từ file Worldpanel_Calendar_2026. Khi có lịch năm mới, Admin bấm nút
+// "Lịch Panel" trong app để thêm – KHÔNG cần sửa code. Dữ liệu Admin nhập lưu ở Firestore: meta/panelCalendar.
+// =====================================================================
+const DEFAULT_PANEL = {
+  years: {
+    2025: { start: '2024-12-30', leapPeriod: 0 },
+    2026: { start: '2025-12-29', leapPeriod: 0 },
+    2027: { start: '2026-12-28', leapPeriod: 0 }
+  },
+  // Ngày nghỉ lễ rơi vào ngày làm việc (Admin chỉnh lại theo thông báo của công ty)
+  holidays: {
+    '2026-01-01': 'Tết Dương lịch',
+    '2026-02-16': 'Tết Nguyên đán', '2026-02-17': 'Tết Nguyên đán', '2026-02-18': 'Tết Nguyên đán',
+    '2026-02-19': 'Tết Nguyên đán', '2026-02-20': 'Tết Nguyên đán',
+    '2026-04-27': 'Nghỉ bù Giỗ Tổ Hùng Vương',
+    '2026-04-30': 'Ngày Chiến thắng 30/4',
+    '2026-05-01': 'Quốc tế Lao động 1/5',
+    '2026-09-01': 'Quốc khánh', '2026-09-02': 'Quốc khánh 2/9',
+    '2027-01-01': 'Tết Dương lịch',
+    '2027-04-30': 'Ngày Chiến thắng 30/4',
+    '2027-09-02': 'Quốc khánh 2/9'
+  }
+};
+
+const panelYearWeeks = (y) => (y.leapPeriod ? 53 : 52);
+const panelYearEnd = (y) => addDays(y.start, panelYearWeeks(y) * 7 - 1); // Chủ Nhật cuối cùng của năm Panel
+
+// Gộp dữ liệu Admin đã lưu (nếu có) thành dạng dễ tính toán
+const normalizePanel = (raw) => {
+  const src = raw && raw.years && Object.keys(raw.years).length ? raw : DEFAULT_PANEL;
+  const years = Object.entries(src.years || {})
+    .map(([y, v]) => ({ year: parseInt(y, 10), start: String(v?.start || ''), leapPeriod: Math.min(13, Math.max(0, Number(v?.leapPeriod) || 0)) }))
+    .filter((y) => Number.isFinite(y.year) && isIsoDate(y.start))
+    .sort((a, b) => a.start.localeCompare(b.start));
+  return { years, holidays: { ...(src.holidays || {}) } };
+};
+
+// Tra mã P%W% của một ngày bất kỳ theo lịch Panel.
+// Năm chưa được khai báo thì tạm tính 52 tuần/năm và gắn cờ estimated để giao diện cảnh báo.
+const getPanelWeek = (iso, panel) => {
+  const years = panel?.years || [];
+  const mon = mondayOf(iso);
+  if (years.length === 0) return { year: 0, period: 0, week: 0, code: '', monday: mon, estimated: true };
+  let def = years.find((y) => {
+    const off = diffDays(y.start, mon);
+    return off >= 0 && off < panelYearWeeks(y) * 7;
+  });
+  let estimated = false;
+  if (!def) {
+    estimated = true;
+    const first = years[0];
+    if (diffDays(first.start, mon) < 0) {
+      const n = Math.ceil(diffDays(mon, first.start) / 364);
+      def = { year: first.year - n, start: addDays(first.start, -364 * n), leapPeriod: 0 };
+    } else {
+      let prev = first;
+      years.forEach((y) => { if (diffDays(y.start, mon) >= 0) prev = y; });
+      const nextStart = addDays(prev.start, panelYearWeeks(prev) * 7);
+      const n = Math.floor(diffDays(nextStart, mon) / 364);
+      def = { year: prev.year + 1 + n, start: addDays(nextStart, 364 * n), leapPeriod: 0 };
+    }
+  }
+  let rest = Math.floor(diffDays(def.start, mon) / 7);
+  let period = 1;
+  for (; period < 13; period++) {
+    const len = def.leapPeriod === period ? 5 : 4;
+    if (rest < len) break;
+    rest -= len;
+  }
+  return { year: def.year, period, week: rest + 1, code: `P${period}W${rest + 1}`, monday: mon, estimated };
+};
+
+// Danh sách toàn bộ tuần của các năm đã khai báo (dùng cho ô "chọn nhanh theo tuần")
+const listPanelWeeks = (panel) =>
+  (panel?.years || []).flatMap((y) => {
+    const out = [];
+    let idx = 0;
+    for (let p = 1; p <= 13; p++) {
+      const len = y.leapPeriod === p ? 5 : 4;
+      for (let w = 1; w <= len; w++) out.push({ year: y.year, code: `P${p}W${w}`, monday: addDays(y.start, 7 * idx++) });
+    }
+    return out;
+  });
+
+// Khoảng thời gian của dự án. Dự án tạo từ bản cũ (chưa có Ngày kết thúc) được tính
+// đúng như trước đây: N week x 5 ngày làm việc kể từ Start Date.
+const getProjectRange = (proj, today) => {
+  const start = nextWorkingDay(isIsoDate(proj?.startDate) ? proj.startDate : today);
+  let end = isIsoDate(proj?.endDate) ? proj.endDate : '';
+  if (!end) {
+    const n = Math.max(4, Array.isArray(proj?.weekCodes) ? proj.weekCodes.length : 4);
+    const d = buildWorkingDays(start, n * DAYS_PER_WEEK);
+    end = d[d.length - 1];
+  }
+  end = prevWorkingDay(end);
+  if (end < start) end = start;
+  return { start, end };
+};
+
+// Lưới lịch của 1 dự án: các tuần Thứ Hai → Thứ Sáu theo đúng lịch Panel.
+// Dự án bắt đầu / kết thúc giữa tuần: tuần đó vẫn hiện đủ 5 cột, các ngày ngoài dự án có cờ inRange = false.
+const buildCalendarGrid = (project, today, panel) => {
+  if (!project) return { startIso: '', endIso: '', weeks: [], days: [], estimatedYears: [] };
+  const { start, end } = getProjectRange(project, today);
   const weeks = [];
   const days = [];
-  for (let w = 0; w < codes.length; w++) {
-    const weekCode = codes[w];
-    const label = getWeekLabel(weekCode, w);
-    const periodCode = extractPeriodCode(weekCode);
-    const subtitle = String(project.weekSubtitles?.[w] || '').trim();
-    const weekDays = workDays.slice(w * DAYS_PER_WEEK, (w + 1) * DAYS_PER_WEEK);
+  const lastMonday = mondayOf(end);
+  const hasNotes = project.weekNotes && typeof project.weekNotes === 'object';
+  let mon = mondayOf(start);
+  for (let w = 0; mon <= lastMonday && w < MAX_PROJECT_WEEKS * 2; w++) {
+    const pw = getPanelWeek(mon, panel);
+    const label = pw.code || `Week ${w + 1}`;
+    const periodCode = pw.period ? `P${pw.period}` : '';
+    const subtitle = String((hasNotes ? project.weekNotes[mon] : project.weekSubtitles?.[w]) || '').trim();
+    const weekDays = [0, 1, 2, 3, 4].map((i) => addDays(mon, i));
+    const inDays = weekDays.filter((d) => d >= start && d <= end);
     weeks.push({
-      weekIndex: w, weekCode, periodCode, label, subtitle,
+      weekIndex: w, monday: mon, weekCode: pw.code, periodCode, panelYear: pw.year, estimated: pw.estimated, label, subtitle,
       fullTitle: subtitle ? `${label} (${subtitle})` : label,
-      firstIso: weekDays[0], lastIso: weekDays[weekDays.length - 1]
+      firstIso: inDays[0] || weekDays[0], lastIso: inDays[inDays.length - 1] || weekDays[4]
     });
     weekDays.forEach((dateIso, d) => {
-      const colIndex = w * DAYS_PER_WEEK + d;
-      const prevIso = colIndex > 0 ? workDays[colIndex - 1] : null;
       days.push({
-        colIndex, weekIndex: w, dateIso, periodCode, weekLabel: label,
+        colIndex: w * DAYS_PER_WEEK + d, weekIndex: w, dateIso, periodCode, weekLabel: label,
         dayName: DAY_NAMES[getDayOfWeek(dateIso)],
         shortDate: formatShortDate(dateIso),
         isToday: dateIso === today,
         isWeekBoundary: d === DAYS_PER_WEEK - 1,
-        afterWeekendGap: d > 0 && !!prevIso && diffDays(prevIso, dateIso) > 1
+        inRange: dateIso >= start && dateIso <= end,
+        holiday: panel?.holidays?.[dateIso] || ''
       });
     });
+    mon = addDays(mon, 7);
   }
-  return { startIso: workDays[0], endIso: workDays[workDays.length - 1], weeks, days };
+  const estimatedYears = Array.from(new Set(weeks.filter((w) => w.estimated).map((w) => w.panelYear)));
+  return { startIso: start, endIso: end, weeks, days, estimatedYears };
 };
 
 // Vị trí thanh Gantt, % tiến độ, trễ hạn, tự thu nhỏ...
@@ -279,9 +416,8 @@ const friendlyError = (e) => {
 // MÀN HÌNH PHỤ: Đang tải / Lỗi / Đăng nhập / Không có quyền
 // =====================================================================
 const BrandBlock = () => (
-  <div className="flex items-center gap-2 justify-center mb-1">
-    <div className="w-2.5 h-2.5 rounded-full bg-[#FFD61F]"></div>
-    <h1 className="text-xl font-extrabold tracking-wider text-white">WORLDPANEL</h1>
+  <div className="flex justify-center mb-4">
+    <img src={LOGO_LOCKUP_WHITE} alt="Worldpanel by Numerator" className="h-14 w-auto" />
   </div>
 );
 
@@ -289,7 +425,7 @@ const CenterCard = ({ children }) => (
   <div className="min-h-screen bg-gradient-to-br from-[#004A52] via-[#005B66] to-[#007A86] flex items-center justify-center p-4 font-sans">
     <div className="w-full max-w-md">
       <BrandBlock />
-      <p className="text-center text-[11px] text-teal-100/90 font-semibold tracking-wide mb-5">DATA VALIDATION TEAM HUB</p>
+      <p className="text-center text-[11px] text-teal-100/90 font-semibold tracking-[0.2em] mb-5">DATA VALIDATION TEAM HUB</p>
       <div className="bg-white rounded-2xl shadow-2xl p-6 text-xs text-slate-700">{children}</div>
     </div>
   </div>
@@ -499,6 +635,7 @@ function Dashboard({ me, authUser }) {
   const [loadError, setLoadError] = useState('');
   const [auditLogs, setAuditLogs] = useState([]);
   const [showAudit, setShowAudit] = useState(false);
+  const [panelDoc, setPanelDoc] = useState(null); // Lịch Panel Admin đã lưu (null = dùng lịch mặc định trong code)
 
   // ---------------- TRẠNG THÁI GIAO DIỆN ----------------
   const [today, setToday] = useState(getTodayIso());
@@ -511,9 +648,12 @@ function Dashboard({ me, authUser }) {
   const [projectScope, setProjectScope] = useState('MY');
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState(null);
+  const [navOpen, setNavOpen] = useState(false);        // Điện thoại: mở/đóng danh sách dự án
+  const [mobileView, setMobileView] = useState('list'); // Điện thoại: 'list' = thẻ, 'gantt' = bảng lịch
 
   // Modals
   const [projectModal, setProjectModal] = useState(null);
+  const [calModal, setCalModal] = useState(null);
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [newTask, setNewTask] = useState(() => emptyNewTask(me, getTodayIso()));
   const [detailId, setDetailId] = useState(null);
@@ -563,7 +703,9 @@ function Dashboard({ me, authUser }) {
     const u1 = onSnapshot(collection(db, 'users'), (s) => { setUsers(mapDocs(s)); setLoaded((l) => ({ ...l, users: true })); }, onErr('users'));
     const u2 = onSnapshot(collection(db, 'projects'), (s) => { setProjects(mapDocs(s)); setLoaded((l) => ({ ...l, projects: true })); }, onErr('projects'));
     const u3 = onSnapshot(collection(db, 'tasks'), (s) => { setTasks(mapDocs(s)); setLoaded((l) => ({ ...l, tasks: true })); }, onErr('tasks'));
-    return () => { u1(); u2(); u3(); };
+    // Lịch Panel: nếu chưa có hoặc không đọc được thì app vẫn chạy bằng lịch mặc định
+    const u4 = onSnapshot(doc(db, 'meta', 'panelCalendar'), (s) => setPanelDoc(s.exists() ? s.data() : null), (err) => console.error('Lỗi tải Lịch Panel:', err));
+    return () => { u1(); u2(); u3(); u4(); };
   }, []);
 
   // "Hôm nay" tự cập nhật khi qua ngày mới (không cần F5)
@@ -576,6 +718,9 @@ function Dashboard({ me, authUser }) {
   }, []);
 
   // ---------------- DỮ LIỆU DẪN XUẤT ----------------
+  const panel = useMemo(() => normalizePanel(panelDoc), [panelDoc]);
+  const panelWeekOptions = useMemo(() => listPanelWeeks(panel), [panel]);
+
   const sortedProjects = useMemo(
     () => [...projects].sort((a, b) => String(b.startDate || '').localeCompare(String(a.startDate || '')) || String(a.name).localeCompare(String(b.name))),
     [projects]
@@ -607,7 +752,7 @@ function Dashboard({ me, authUser }) {
   const canManageProject = (proj) => Boolean(proj) && (isAdmin || proj.createdBy === me.id);
   const canEditTask = (task) => Boolean(task) && (isAdmin || task.requesterId === me.id || task.handlerId === me.id);
 
-  const calendarGrid = useMemo(() => buildCalendarGrid(activeProject, today), [activeProject, today]);
+  const calendarGrid = useMemo(() => buildCalendarGrid(activeProject, today, panel), [activeProject, today, panel]);
   const todayColIndex = calendarGrid.days.findIndex((d) => d.dateIso === today);
 
   const periodOptions = useMemo(() => {
@@ -678,7 +823,7 @@ function Dashboard({ me, authUser }) {
       ACTIVE: ['bg-teal-50 text-[#004A52]', 'Đang xử lý']
     };
     const [cls, text] = map[status] || map.ACTIVE;
-    return <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${cls}`}>{text}</span>;
+    return <span className={`px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap ${cls}`}>{text}</span>;
   };
 
   // ---------------- ĐĂNG XUẤT & ĐỔI MẬT KHẨU ----------------
@@ -709,11 +854,16 @@ function Dashboard({ me, authUser }) {
   };
 
   // ---------------- DỰ ÁN ----------------
-  const openCreateProject = () =>
+  // Người tạo chọn Ngày bắt đầu + Ngày kết thúc. Mã P%W% lấy tự động từ Lịch Panel.
+  const openCreateProject = () => {
+    const start = nextWorkingDay(today);
+    setNavOpen(false);
     setProjectModal({
       mode: 'create', id: '', name: '', code: '', market: 'Vietnam',
-      startDate: nextWorkingDay(today), weekCodes: ['', '', '', ''], weekSubtitles: ['', '', '', ''], memberIds: [], error: ''
+      startDate: start, endDate: addDays(mondayOf(start), 25), // mặc định 4 tuần, kết thúc vào Thứ Sáu
+      weekNotes: {}, memberIds: [], error: ''
     });
+  };
 
   const openedVersions = useRef({});
   const version = v => v?.seconds !== undefined ? `${v.seconds}:${v.nanoseconds || 0}` : null;
@@ -722,21 +872,37 @@ function Dashboard({ me, authUser }) {
     if (e) e.stopPropagation();
     if (!canManageProject(proj)) return;
     remember('projects', proj);
+    const grid = buildCalendarGrid(proj, today, panel);
+    setNavOpen(false);
     setProjectModal({
       mode: 'edit', id: proj.id, name: proj.name || '', code: proj.code || '', market: proj.market || '',
-      startDate: proj.startDate || today, weekCodes: getProjectWeekCodes(proj),
-      weekSubtitles: getProjectWeekCodes(proj).map((_,i) => proj.weekSubtitles?.[i] || ''), memberIds: proj.memberIds || [], error: ''
+      startDate: grid.startIso, endDate: grid.endIso,
+      weekNotes: Object.fromEntries(grid.weeks.filter((w) => w.subtitle).map((w) => [w.monday, w.subtitle])),
+      memberIds: proj.memberIds || [], error: ''
     });
   };
 
-  const updateModalArray = (field, idx, value) => {
-    const arr = [...projectModal[field]];
-    arr[idx] = value;
-    setProjectModal({ ...projectModal, [field]: arr, error: '' });
-  };
+  // Lịch xem trước trong cửa sổ Tạo / Sửa dự án
+  const pmStart = projectModal?.startDate ? nextWorkingDay(projectModal.startDate) : '';
+  const pmEnd = projectModal?.endDate ? prevWorkingDay(projectModal.endDate) : '';
+  const pmGrid = projectModal && pmStart && pmEnd && pmEnd >= pmStart
+    ? buildCalendarGrid({ startDate: pmStart, endDate: pmEnd, weekNotes: projectModal.weekNotes || {} }, today, panel)
+    : null;
+  const pmOutsideCount = projectModal?.mode === 'edit' && pmGrid
+    ? tasks.filter((t) => t.projectId === projectModal.id && ((t.deadlineDate || t.startDate) < pmGrid.days[0].dateIso || t.startDate > pmGrid.days[pmGrid.days.length - 1].dateIso)).length
+    : 0;
+  const setProjectWeek = (which, monday) => setProjectModal((m) => {
+    if (!m || !monday) return m;
+    if (which === 'start') {
+      const end = m.endDate && m.endDate >= monday ? m.endDate : addDays(monday, 4);
+      return { ...m, startDate: monday, endDate: end, error: '' };
+    }
+    const friday = addDays(monday, 4);
+    const start = m.startDate && m.startDate <= friday ? m.startDate : monday;
+    return { ...m, startDate: start, endDate: friday, error: '' };
+  });
+  const setWeekNote = (monday, value) => setProjectModal((m) => ({ ...m, weekNotes: { ...(m.weekNotes || {}), [monday]: value }, error: '' }));
 
-  const addWeek = () => setProjectModal(m => ({...m, weekCodes: [...m.weekCodes, nextWeekCode(m.weekCodes[m.weekCodes.length - 1])], weekSubtitles: [...m.weekSubtitles, ''], error: ''}));
-  const removeWeek = () => setProjectModal(m => m.weekCodes.length <= 4 ? m : ({...m, weekCodes: m.weekCodes.slice(0,-1), weekSubtitles: m.weekSubtitles.slice(0,-1), error: ''}));
   const guardedUpdate = async (kind, id, data, action='UPDATE') => runTransaction(db, async tx => {
     const ref = doc(db, kind, id), snap = await tx.get(ref);
     if (!snap.exists()) throw Error('Bản ghi đã bị xóa.');
@@ -750,19 +916,25 @@ function Dashboard({ me, authUser }) {
     e.preventDefault();
     const m = projectModal;
     if (!m.name.trim()) return setProjectModal({ ...m, error: 'Vui lòng nhập Tên dự án.' });
-    if (!m.startDate) return setProjectModal({ ...m, error: 'Vui lòng chọn Start Date.' });
-    const codes = m.weekCodes.map((c) => c.trim().toUpperCase());
-    if (codes.some(c => !/^P(?:[1-9]|1[0-3])W[1-4]$/.test(c))) return setProjectModal({...m,error:'Mã tuần phải có dạng P1W1 đến P13W4.'});
-    const missing = codes.findIndex((c) => !c);
-    if (missing !== -1) return setProjectModal({ ...m, error: `Vui lòng nhập mã P%W% cho Week ${missing + 1}.` });
+    if (!m.startDate) return setProjectModal({ ...m, error: 'Vui lòng chọn Ngày bắt đầu.' });
+    if (!m.endDate) return setProjectModal({ ...m, error: 'Vui lòng chọn Ngày kết thúc.' });
+    const start = nextWorkingDay(m.startDate);
+    const end = prevWorkingDay(m.endDate);
+    if (end < start) return setProjectModal({ ...m, error: 'Ngày kết thúc phải bằng hoặc sau Ngày bắt đầu.' });
+    const grid = buildCalendarGrid({ startDate: start, endDate: end, weekNotes: m.weekNotes || {} }, today, panel);
+    if (grid.weeks.length > MAX_PROJECT_WEEKS) return setProjectModal({ ...m, error: `Một dự án tối đa ${MAX_PROJECT_WEEKS} tuần. Hãy chọn Ngày kết thúc gần hơn.` });
 
     const data = {
       name: m.name.trim(),
       code: m.code.trim(),
       market: m.market.trim(),
-      startDate: nextWorkingDay(m.startDate),
-      weekCodes: codes,
-      weekSubtitles: m.weekSubtitles.map((s) => s.trim()),
+      startDate: start,
+      endDate: end,
+      // Tên Phase lưu theo ngày Thứ Hai của tuần, nên không bị lệch khi đổi ngày dự án
+      weekNotes: Object.fromEntries(grid.weeks.filter((w) => w.subtitle).map((w) => [w.monday, w.subtitle])),
+      // Hai trường dưới chỉ để tham khảo / tương thích file Backup cũ. Giao diện luôn tính lại từ Lịch Panel.
+      weekCodes: grid.weeks.map((w) => w.weekCode),
+      weekSubtitles: grid.weeks.map((w) => w.subtitle),
       memberIds: Array.from(new Set([me.id, ...(m.memberIds || [])])),
       updatedAt: serverTimestamp(),
       updatedBy: me.id
@@ -802,6 +974,58 @@ function Dashboard({ me, authUser }) {
     }, 'Đã xóa dự án', `Đã xóa "${proj.name}".`);
   };
 
+  // ---------------- LỊCH PANEL & NGÀY LỄ (ADMIN) ----------------
+  const openCalModal = () => {
+    if (!isAdmin) return;
+    setCalModal({
+      years: panel.years.map((y) => ({ year: String(y.year), start: y.start, leapPeriod: y.leapPeriod })),
+      holidays: Object.entries(panel.holidays).map(([date, name]) => ({ date, name })).sort((a, b) => a.date.localeCompare(b.date)),
+      newDate: '', newName: '', error: ''
+    });
+  };
+  const updateCalYear = (idx, patch) => setCalModal((m) => ({ ...m, error: '', years: m.years.map((y, i) => (i === idx ? { ...y, ...patch } : y)) }));
+  const addCalYear = () => setCalModal((m) => {
+    const sorted = [...m.years].filter((y) => isIsoDate(y.start)).sort((a, b) => a.start.localeCompare(b.start));
+    const last = sorted[sorted.length - 1];
+    const next = last
+      ? { year: String((parseInt(last.year, 10) || new Date().getFullYear()) + 1), start: addDays(panelYearEnd(last), 1), leapPeriod: 0 }
+      : { year: String(new Date().getFullYear()), start: mondayOf(getTodayIso()), leapPeriod: 0 };
+    return { ...m, error: '', years: [...m.years, next] };
+  });
+  const removeCalYear = (idx) => setCalModal((m) => (m.years.length <= 1 ? m : { ...m, error: '', years: m.years.filter((_, i) => i !== idx) }));
+  const addCalHoliday = () => setCalModal((m) => {
+    if (!m.newDate || !m.newName.trim()) return { ...m, error: 'Nhập đủ Ngày và Tên ngày lễ rồi bấm Thêm.' };
+    const rest = m.holidays.filter((h) => h.date !== m.newDate);
+    return { ...m, error: '', newDate: '', newName: '', holidays: [...rest, { date: m.newDate, name: m.newName.trim() }].sort((a, b) => a.date.localeCompare(b.date)) };
+  });
+  const removeCalHoliday = (date) => setCalModal((m) => ({ ...m, error: '', holidays: m.holidays.filter((h) => h.date !== date) }));
+  // Kiểm tra từng dòng năm: trả về câu cảnh báo (rỗng = hợp lệ)
+  const calYearIssue = (y, list) => {
+    const n = parseInt(y.year, 10);
+    if (!Number.isFinite(n) || n < 2000 || n > 2100) return { block: true, text: 'Năm không hợp lệ.' };
+    if (list.filter((x) => parseInt(x.year, 10) === n).length > 1) return { block: true, text: `Năm ${n} bị nhập trùng.` };
+    if (!isIsoDate(y.start)) return { block: true, text: 'Chưa chọn ngày bắt đầu P1W1.' };
+    if (getDayOfWeek(y.start) !== 1) return { block: true, text: `${formatFullVNDate(y.start)} là ${DAY_NAMES_VN[getDayOfWeek(y.start)]}. P1W1 phải bắt đầu vào Thứ Hai.` };
+    const prev = list.find((x) => parseInt(x.year, 10) === n - 1 && isIsoDate(x.start));
+    if (prev && addDays(panelYearEnd(prev), 1) !== y.start)
+      return { block: false, text: `Không nối tiếp năm ${n - 1} (kết thúc Chủ Nhật ${formatFullVNDate(panelYearEnd(prev))}). Kiểm tra lại ngày bắt đầu hoặc tuần thứ 5.` };
+    return null;
+  };
+  const handleSaveCalendar = async () => {
+    if (!isAdmin || !calModal) return;
+    const blocking = calModal.years.map((y) => calYearIssue(y, calModal.years)).find((i) => i && i.block);
+    if (blocking) return setCalModal({ ...calModal, error: blocking.text });
+    const years = Object.fromEntries(calModal.years.map((y) => [String(parseInt(y.year, 10)), { start: y.start, leapPeriod: Number(y.leapPeriod) || 0 }]));
+    const holidays = Object.fromEntries(calModal.holidays.filter((h) => isIsoDate(h.date) && h.name.trim()).map((h) => [h.date, h.name.trim()]));
+    const ok = await run(async () => {
+      const batch = writeBatch(db);
+      batch.set(doc(db, 'meta', 'panelCalendar'), { years, holidays, updatedAt: serverTimestamp(), updatedBy: me.id });
+      batch.set(doc(collection(db, 'auditLogs')), { actorId: me.id, action: 'UPDATE', kind: 'calendar', itemId: 'panelCalendar', at: serverTimestamp() });
+      await batch.commit();
+    }, 'Đã lưu Lịch Panel', 'Mã P%W% của tất cả dự án được cập nhật theo lịch mới.');
+    if (ok) setCalModal(null);
+  };
+
   // ---------------- REQUEST ----------------
   // Mã REQ dùng bộ đếm chung trên Firebase -> không trùng kể cả khi nhiều người tạo cùng lúc
   const createTaskDoc = async (data) => {
@@ -836,6 +1060,7 @@ function Dashboard({ me, authUser }) {
     }
     return '';
   })();
+  const holidayNote = (iso) => (iso && panel.holidays[iso] ? `${formatShortDate(iso)} là ngày nghỉ lễ (${panel.holidays[iso]}).` : '');
 
   const handleCreateTask = async (e) => {
     e.preventDefault();
@@ -966,7 +1191,7 @@ function Dashboard({ me, authUser }) {
     });
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`;
     const csv = [header, ...rows].map((r) => r.map(esc).join(',')).join('\r\n');
-    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1034,7 +1259,7 @@ function Dashboard({ me, authUser }) {
   const auditFields = {
     name:'Tên', code:'Mã', category:'Loại công việc', market:'Thị trường',
     stage:'Giai đoạn', priority:'Mức ưu tiên', note:'Ghi chú',
-    startDate:'Ngày bắt đầu', deadlineDate:'Deadline', completedDate:'Ngày hoàn thành',
+    startDate:'Ngày bắt đầu', endDate:'Ngày kết thúc', deadlineDate:'Deadline', completedDate:'Ngày hoàn thành',
     isCompleted:'Hoàn thành', requesterId:'Người yêu cầu', handlerId:'Người xử lý',
     memberIds:'Người tham gia', weekCodes:'Mã tuần', weekSubtitles:'Tên Phase',
     active:'Trạng thái tài khoản', role:'Quyền', dept:'Team'
@@ -1052,6 +1277,7 @@ function Dashboard({ me, authUser }) {
   };
   const auditSubject = log => {
     if (log.kind === 'backup') return 'Dữ liệu hệ thống';
+    if (log.kind === 'calendar') return 'Lịch Panel & ngày lễ';
     const item = log.kind === 'projects' ? projects.find(p => p.id === log.itemId) : tasks.find(t => t.id === log.itemId);
     const old = log.before || {};
     if (log.kind === 'projects') return `Dự án: ${item?.name || old.name || 'Đã xóa / Không còn dữ liệu'}`;
@@ -1175,11 +1401,13 @@ function Dashboard({ me, authUser }) {
       if (e.key !== 'Escape') return;
       if (deleteUserData) return setDeleteUserData(null);
       if (showAudit) return setShowAudit(false);
+      if (calModal) return setCalModal(null);
       if (detailId) return closeDetail();
       if (showTaskModal) return setShowTaskModal(false);
       if (projectModal) return setProjectModal(null);
       if (showUserModal) return setShowUserModal(false);
       if (showPasswordModal) return setShowPasswordModal(false);
+      if (navOpen) return setNavOpen(false);
       return undefined;
     };
     window.addEventListener('keydown', onKey);
@@ -1190,17 +1418,25 @@ function Dashboard({ me, authUser }) {
   if (!allLoaded) return <LoadingScreen />;
 
   const firstPeriod = calendarGrid.weeks[0]?.periodCode || '';
+  const todayHoliday = panel.holidays[today] || '';
 
   return (
-    <div className="flex h-screen bg-slate-50 font-sans text-slate-800 overflow-hidden">
-      {/* ==================== SIDEBAR ==================== */}
-      <aside className="w-72 bg-[#004A52] text-white flex flex-col shadow-2xl z-20 select-none shrink-0">
-        <div className="p-5 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#FFD61F]"></div>
-            <h1 className="text-lg font-extrabold tracking-wider">WORLDPANEL</h1>
+    <div className="app-h flex bg-slate-50 font-sans text-slate-800 overflow-hidden">
+      {/* ==================== SIDEBAR (điện thoại: ngăn kéo trượt từ trái) ==================== */}
+      {navOpen && <div className="fixed inset-0 bg-black/50 z-30 lg:hidden" onClick={() => setNavOpen(false)} />}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-72 max-w-[86vw] transform transition-transform duration-200 lg:static lg:z-20 lg:translate-x-0 ${
+          navOpen ? 'translate-x-0' : '-translate-x-full'
+        } bg-[#004A52] text-white flex flex-col shadow-2xl select-none shrink-0`}
+      >
+        <div className="px-5 pt-5 pb-4 border-b border-white/10 flex items-start justify-between gap-2">
+          <div>
+            <img src={LOGO_LOCKUP_WHITE} alt="Worldpanel by Numerator" className="h-10 w-auto block" />
+            <p className="text-[10px] text-teal-200/80 font-semibold tracking-[0.18em] mt-3">DATA VALIDATION TEAM HUB</p>
           </div>
-          <p className="text-[11px] text-teal-200/80 font-medium mt-0.5">DATA VALIDATION TEAM HUB</p>
+          <button onClick={() => setNavOpen(false)} aria-label="Đóng danh sách dự án" className="lg:hidden p-1.5 -mr-2 rounded-lg hover:bg-white/10 text-teal-100">
+            <X size={18} />
+          </button>
         </div>
 
         <div className="p-4 border-b border-white/10">
@@ -1216,7 +1452,7 @@ function Dashboard({ me, authUser }) {
           <div className="px-2 pb-1 flex items-center justify-between gap-2">
             <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300/80 whitespace-nowrap">Danh sách Dự án ({displayedProjects.length})</span>
             <select aria-label="Lọc danh sách dự án" value={projectScope} onChange={e => setProjectScope(e.target.value)}
-              className="min-w-0 max-w-[110px] rounded-md bg-white text-[#004A52] px-1.5 py-1 text-[10px] font-bold normal-case shadow-sm">
+              className="min-w-0 max-w-[150px] lg:max-w-[110px] rounded-md bg-white text-[#004A52] px-1.5 py-1 text-[10px] font-bold normal-case shadow-sm">
               <option value="MY">My Projects</option><option value="ALL">All Projects</option>
             </select>
           </div>
@@ -1227,22 +1463,22 @@ function Dashboard({ me, authUser }) {
 
           {displayedProjects.map((proj) => {
             const isSelected = proj.id === activeProject?.id;
-            const codes = getProjectWeekCodes(proj);
             const info = getProjectDoneCount(proj.id);
-            const pDays = buildWorkingDays(proj.startDate, getProjectWeekCodes(proj).length * DAYS_PER_WEEK);
+            const range = getProjectRange(proj, today);
+            const firstWeek = getPanelWeek(range.start, panel);
             const pct = info.total ? Math.round((info.done / info.total) * 100) : 0;
             return (
               <div
                 key={proj.id}
-                onClick={() => setSelectedProjectId(proj.id)}
+                onClick={() => { setSelectedProjectId(proj.id); setNavOpen(false); }}
                 className={`group w-full text-left p-3 rounded-xl transition-all border cursor-pointer ${
                   isSelected ? 'bg-white/15 border-teal-300/40 shadow-md' : 'bg-transparent border-transparent hover:bg-white/5 text-teal-100/80'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1 mb-1">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/30 text-[#FFD61F] shrink-0">
-                      {codes[0] || 'Chưa đặt mã'}
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/30 text-[#FFD61F] shrink-0" title={`Tuần bắt đầu theo Lịch Panel ${firstWeek.year}`}>
+                      {firstWeek.code || 'Chưa có lịch'}
                     </span>
                     {proj.code && <span className="text-[10px] text-teal-200 truncate">{proj.code}</span>}
                   </div>
@@ -1262,7 +1498,7 @@ function Dashboard({ me, authUser }) {
                   {isSelected && <ChevronRight size={15} className="text-[#FFD61F] shrink-0" />}
                 </div>
                 <div className="text-[10px] text-teal-200/90 mb-2 flex items-center justify-between">
-                  <span>Lịch: {formatShortDate(pDays[0])} → {formatShortDate(pDays[pDays.length - 1])}</span>
+                  <span>Lịch: {formatShortDate(range.start)} → {formatShortDate(range.end)}</span>
                   {proj.market && <span>{proj.market}</span>}
                 </div>
                 <div className="w-full bg-black/30 h-1.5 rounded-full overflow-hidden mb-1">
@@ -1297,7 +1533,7 @@ function Dashboard({ me, authUser }) {
             </button>
           </div>
           <button
-            onClick={() => { setPassForm({ oldPass: '', newPass: '', confirmPass: '', error: '' }); setShowPasswordModal(true); }}
+            onClick={() => { setNavOpen(false); setPassForm({ oldPass: '', newPass: '', confirmPass: '', error: '' }); setShowPasswordModal(true); }}
             className="w-full py-1.5 px-2 text-[10px] font-semibold bg-white/10 hover:bg-white/20 rounded-lg text-teal-100 flex items-center justify-center gap-1"
           >
             <KeyRound size={11} /> Đổi mật khẩu
@@ -1306,7 +1542,24 @@ function Dashboard({ me, authUser }) {
       </aside>
 
       {/* ==================== NỘI DUNG CHÍNH ==================== */}
-      <main className="flex-1 flex flex-col h-screen overflow-hidden">
+      <main className="flex-1 min-w-0 flex flex-col h-full overflow-hidden">
+        {/* Thanh trên cùng – chỉ hiện trên điện thoại / tablet */}
+        <div className="lg:hidden bg-[#004A52] text-white px-2.5 py-2 flex items-center gap-2 shrink-0">
+          <button onClick={() => setNavOpen(true)} aria-label="Mở danh sách dự án" className="p-2 rounded-lg hover:bg-white/10">
+            <Menu size={20} />
+          </button>
+          <img src={LOGO_W} alt="Worldpanel" className="h-6 w-auto shrink-0" />
+          <div className="min-w-0 flex-1 pl-1">
+            <div className="text-[9px] text-teal-200/80 font-semibold tracking-[0.18em] leading-none mb-0.5">DV TEAM HUB</div>
+            <div className="text-sm font-bold truncate leading-tight">{activeProject ? activeProject.name : 'Chưa có dự án'}</div>
+          </div>
+          {activeProject && (
+            <button onClick={openCreateTaskModal} aria-label="Tạo request mới" className="px-2.5 py-2 rounded-lg bg-[#FFD61F] text-[#004A52] font-extrabold text-xs flex items-center gap-1 shrink-0">
+              <PlusCircle size={15} /> Request
+            </button>
+          )}
+        </div>
+
         {!activeProject ? (
           <div className="flex-1 flex items-center justify-center p-8">
             <div className="text-center space-y-3 max-w-sm">
@@ -1321,38 +1574,50 @@ function Dashboard({ me, authUser }) {
                   hoặc thêm nhân sự trước
                 </button>
               )}
+              {isAdmin && (
+                <button onClick={openCalModal} className="block mx-auto text-xs font-bold text-[#007A86] hover:underline">
+                  xem / chỉnh Lịch Panel
+                </button>
+              )}
             </div>
           </div>
         ) : (
           <>
-            <header className="bg-white border-b border-slate-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 shrink-0 z-10">
-              <div>
+            <header className="bg-white border-b border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 shrink-0 z-10">
+              <div className="min-w-0">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   {firstPeriod && (
                     <span className="px-2.5 py-1 bg-[#004A52] text-[#FFD61F] text-xs font-extrabold rounded-lg">{firstPeriod}</span>
                   )}
-                  <h2 className="text-lg font-extrabold text-slate-800">{activeProject.name}</h2>
+                  <h2 className="hidden lg:block text-lg font-extrabold text-slate-800">{activeProject.name}</h2>
                   {activeProject.code && (
                     <span className="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs font-bold rounded">{activeProject.code}</span>
                   )}
                   {canManageProject(activeProject) && (
                     <button onClick={(e) => openEditProject(activeProject, e)} className="inline-flex items-center gap-1 text-xs font-bold text-[#007A86] hover:underline ml-1">
-                      <Settings size={13} /> Chỉnh Lịch Panel / Đổi tên
+                      <Settings size={13} /> Chỉnh thời gian / Đổi tên
                     </button>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 mt-1 flex items-center gap-3 flex-wrap">
+                <p className="text-xs text-slate-500 mt-1 flex items-center gap-x-3 gap-y-0.5 flex-wrap">
                   <span>
-                    {calendarGrid.weeks.length} week × 5 ngày làm việc ({calendarGrid.weeks[0]?.label} → {calendarGrid.weeks[calendarGrid.weeks.length - 1]?.label}):{' '}
+                    {calendarGrid.weeks.length} tuần ({calendarGrid.weeks[0]?.label} → {calendarGrid.weeks[calendarGrid.weeks.length - 1]?.label}):{' '}
                     <strong>{formatShortDate(calendarGrid.startIso)}</strong> đến <strong>{formatShortDate(calendarGrid.endIso)}</strong>
                   </span>
-                  <span>•</span>
-                  <span className="text-orange-600 font-bold">Hôm nay: {formatFullVNDate(today)}</span>
+                  <span className="hidden sm:inline">•</span>
+                  <span className="text-orange-600 font-bold">Hôm nay: {formatFullVNDate(today)}{todayHoliday ? ` – ${todayHoliday}` : ''}</span>
                 </p>
+                {calendarGrid.estimatedYears.length > 0 && (
+                  <p className="text-[11px] text-amber-700 font-semibold mt-1 flex items-center gap-1">
+                    <AlertTriangle size={12} className="shrink-0" />
+                    Lịch Panel năm {calendarGrid.estimatedYears.join(', ')} chưa được khai báo, mã P%W% đang tạm tính.
+                    {isAdmin ? <button onClick={openCalModal} className="underline font-bold">Khai báo ngay</button> : ' Nhờ Admin bổ sung.'}
+                  </p>
+                )}
               </div>
 
-              <div className="flex items-center gap-3 flex-wrap">
-                <div className="flex items-center border-2 border-[#004A52] rounded-lg overflow-hidden">
+              <div className="flex items-center gap-2 sm:gap-3 max-w-full overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible">
+                <div className="hidden sm:flex items-center border-2 border-[#004A52] rounded-lg overflow-hidden shrink-0">
                   <div className="bg-white px-3 py-1.5 text-xs font-extrabold text-[#004A52] flex items-center gap-1.5">
                     <Calendar size={13} /> Start Date
                   </div>
@@ -1363,28 +1628,31 @@ function Dashboard({ me, authUser }) {
                 <button
                   onClick={handleExportCsv} disabled={visibleRows.length === 0}
                   title="Xuất danh sách request đang hiển thị ra Excel (CSV)"
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold disabled:opacity-40"
+                  className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold disabled:opacity-40"
                 >
                   <Download size={15} className="text-[#007A86]" /> Xuất Excel
                 </button>
                 {isAdmin && <>
-                  <button onClick={backupData} disabled={busy} className="px-3 py-2 rounded-xl border border-teal-200 text-xs font-bold">Backup JSON</button>
-                  <label className="px-3 py-2 rounded-xl border border-amber-200 text-xs font-bold cursor-pointer">Restore JSON
+                  <button onClick={openCalModal} title="Khai báo lịch P%W% từng năm và ngày nghỉ lễ" className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3 py-2 rounded-xl border border-teal-200 bg-teal-50/60 hover:bg-teal-50 text-[#004A52] text-xs font-bold">
+                    <CalendarDays size={15} className="text-[#007A86]" /> Lịch Panel
+                  </button>
+                  <button onClick={backupData} disabled={busy} className="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl border border-teal-200 text-xs font-bold">Backup JSON</button>
+                  <label className="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl border border-amber-200 text-xs font-bold cursor-pointer">Restore JSON
                     <input type="file" accept=".json,application/json" className="hidden" onChange={restoreData}/>
                   </label>
-                  <button onClick={()=>setShowAudit(true)} className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold">Audit Log</button>
+                  <button onClick={()=>setShowAudit(true)} className="shrink-0 whitespace-nowrap px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold">Audit Log</button>
                 </>}
                 {isAdmin && (
                   <button
                     onClick={() => { setUserFormError(''); setEditingUser(null); setShowUserModal(true); }}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold"
+                    className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold"
                   >
                     <Users size={15} className="text-[#007A86]" /> Quản lý User ({users.length})
                   </button>
                 )}
                 <button
                   onClick={openCreateTaskModal}
-                  className="flex items-center gap-1.5 bg-[#004A52] hover:bg-[#006069] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-md"
+                  className="hidden lg:flex shrink-0 whitespace-nowrap items-center gap-1.5 bg-[#004A52] hover:bg-[#006069] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-md"
                 >
                   <PlusCircle size={15} /> Tạo Request Mới
                 </button>
@@ -1392,7 +1660,7 @@ function Dashboard({ me, authUser }) {
             </header>
 
             {/* Thẻ thống kê (bấm để lọc) */}
-            <div className="bg-white border-b border-slate-200 px-6 py-2.5 flex flex-wrap items-center gap-2 shrink-0">
+            <div className="bg-white border-b border-slate-200 px-3 sm:px-6 py-2.5 flex flex-nowrap sm:flex-wrap items-center gap-2 shrink-0 overflow-x-auto no-scrollbar">
               {[
                 { key: 'ALL', label: 'Tổng request', cls: 'text-slate-800', ring: 'ring-slate-400' },
                 { key: 'ACTIVE', label: 'Đang xử lý', cls: 'text-[#004A52]', ring: 'ring-[#007A86]' },
@@ -1404,15 +1672,15 @@ function Dashboard({ me, authUser }) {
                 <button
                   key={c.key}
                   onClick={() => setFilterStatus(filterStatus === c.key ? 'ALL' : c.key)}
-                  className={`px-3.5 py-1.5 rounded-xl border text-left transition-all min-w-[112px] ${
-                    filterStatus === c.key ? `ring-2 ${c.ring} border-transparent bg-slate-50` : 'border-slate-200 hover:bg-slate-50'
+                  className={`shrink-0 px-3 sm:px-3.5 py-1.5 rounded-xl border text-left transition-all min-w-[92px] sm:min-w-[112px] ${
+                    filterStatus === c.key ? `ring-2 ring-inset ${c.ring} border-transparent bg-slate-50` : 'border-slate-200 hover:bg-slate-50'
                   } ${c.key === 'OVERDUE' && statusCounts.OVERDUE > 0 ? 'bg-red-50/60' : ''}`}
                 >
                   <div className={`text-lg font-extrabold leading-tight ${c.cls}`}>{statusCounts[c.key]}</div>
-                  <div className="text-[10px] font-semibold text-slate-500">{c.label}</div>
+                  <div className="text-[10px] font-semibold text-slate-500 whitespace-nowrap">{c.label}</div>
                 </button>
               ))}
-              <div className="ml-auto text-[11px] text-slate-500 flex items-center gap-2">
+              <div className="ml-auto text-[11px] text-slate-500 hidden sm:flex items-center gap-2">
                 Đang hiển thị <strong className="text-slate-800">{visibleRows.length}</strong>/{allProjectTasks.length} request
                 {hasActiveFilter && (
                   <button onClick={clearAllFilters} className="text-[#007A86] font-bold hover:underline flex items-center gap-0.5">
@@ -1423,9 +1691,9 @@ function Dashboard({ me, authUser }) {
             </div>
 
             {/* Bộ lọc */}
-            <div className="bg-white border-b border-slate-200 px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <div className="relative w-56">
+            <div className="bg-white border-b border-slate-200 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+              <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap min-w-0 max-w-full">
+                <div className="relative w-full sm:w-56">
                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
@@ -1434,23 +1702,23 @@ function Dashboard({ me, authUser }) {
                   />
                 </div>
                 {periodOptions.length > 1 && (
-                  <div className="flex items-center bg-slate-100 p-1 rounded-lg text-[11px] font-bold gap-0.5">
-                    <span className="px-2 py-0.5 text-slate-400 flex items-center gap-1"><Filter size={11} /> Period:</span>
+                  <div className="flex items-center bg-slate-100 p-1 rounded-lg text-[11px] font-bold gap-0.5 max-w-full overflow-x-auto no-scrollbar">
+                    <span className="px-2 py-0.5 text-slate-400 flex items-center gap-1 shrink-0"><Filter size={11} /> Period:</span>
                     {periodOptions.map((p) => (
                       <button
                         key={p} onClick={() => setFilterPeriod(p)}
-                        className={`px-2.5 py-1 rounded-md ${filterPeriod === p ? 'bg-[#007A86] text-white' : 'text-slate-600 hover:text-slate-900'}`}
+                        className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-md ${filterPeriod === p ? 'bg-[#007A86] text-white' : 'text-slate-600 hover:text-slate-900'}`}
                       >
                         {p === 'ALL' ? 'Tất cả' : p}
                       </button>
                     ))}
                   </div>
                 )}
-                <div className="flex items-center bg-slate-100 p-1 rounded-lg text-[11px] font-bold flex-wrap gap-0.5">
+                <div className="flex items-center bg-slate-100 p-1 rounded-lg text-[11px] font-bold gap-0.5 max-w-full overflow-x-auto no-scrollbar sm:flex-wrap">
                   {['ALL', ...TEAMS].map((d) => (
                     <button
                       key={d} onClick={() => setFilterDept(d)}
-                      className={`px-2 py-1 rounded-md ${filterDept === d ? 'bg-[#004A52] text-white' : 'text-slate-600 hover:text-slate-900'}`}
+                      className={`shrink-0 whitespace-nowrap px-2 py-1 rounded-md ${filterDept === d ? 'bg-[#004A52] text-white' : 'text-slate-600 hover:text-slate-900'}`}
                     >
                       {d === 'ALL' ? 'Tất cả Team' : d}
                     </button>
@@ -1465,36 +1733,106 @@ function Dashboard({ me, authUser }) {
                 >
                   <User size={12} /> Việc của tôi
                 </button>
+                {/* Điện thoại: đổi giữa danh sách thẻ và bảng lịch */}
+                <div className="md:hidden ml-auto flex items-center bg-slate-100 p-1 rounded-lg text-[11px] font-bold gap-0.5">
+                  <button onClick={() => setMobileView('list')} className={`px-2.5 py-1 rounded-md flex items-center gap-1 ${mobileView === 'list' ? 'bg-[#004A52] text-white' : 'text-slate-600'}`}>
+                    <List size={12} /> Danh sách
+                  </button>
+                  <button onClick={() => setMobileView('gantt')} className={`px-2.5 py-1 rounded-md flex items-center gap-1 ${mobileView === 'gantt' ? 'bg-[#004A52] text-white' : 'text-slate-600'}`}>
+                    <CalendarDays size={12} /> Lịch
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center gap-3 text-[11px] text-slate-600 font-medium flex-wrap">
+              <div className="hidden md:flex items-center gap-3 text-[11px] text-slate-600 font-medium flex-wrap">
                 {[
                   ['bg-[#004A52]', 'Đang xử lý'], ['bg-purple-600', 'Chờ Approval'], ['bg-amber-600', 'Gấp'],
-                  ['bg-red-600', 'Trễ hạn'], ['bg-emerald-600', 'Hoàn thành (tự thu nhỏ)']
+                  ['bg-red-600', 'Trễ hạn'], ['bg-emerald-600', 'Hoàn thành (tự thu nhỏ)'], ['bg-rose-200', 'Ngày lễ']
                 ].map(([c, t]) => (
                   <span key={t} className="flex items-center gap-1"><span className={`w-2.5 h-2.5 rounded-sm inline-block ${c}`}></span> {t}</span>
                 ))}
               </div>
             </div>
 
+            {/* ==================== ĐIỆN THOẠI: DANH SÁCH THẺ ==================== */}
+            <div className={`flex-1 overflow-y-auto p-3 space-y-2 bg-slate-100/70 md:hidden ${mobileView === 'list' ? '' : 'hidden'}`}>
+              <div className="flex items-center justify-between text-[11px] text-slate-500 px-0.5">
+                <span>Đang hiển thị <strong className="text-slate-800">{visibleRows.length}</strong>/{allProjectTasks.length} request</span>
+                {hasActiveFilter && (
+                  <button onClick={clearAllFilters} className="text-[#007A86] font-bold flex items-center gap-0.5"><X size={12} /> Xóa bộ lọc</button>
+                )}
+              </div>
+              {visibleRows.length === 0 && (
+                <div className="bg-white rounded-xl border border-slate-200 p-8 text-center text-xs text-slate-500 space-y-3">
+                  <div>{allProjectTasks.length === 0 ? 'Dự án này chưa có request nào.' : 'Không có request nào khớp với bộ lọc hiện tại.'}</div>
+                  {allProjectTasks.length === 0 ? (
+                    <button onClick={openCreateTaskModal} className="px-3.5 py-2 bg-[#004A52] text-white font-bold rounded-lg inline-flex items-center gap-1">
+                      <PlusCircle size={13} /> Tạo request đầu tiên
+                    </button>
+                  ) : (
+                    <button onClick={clearAllFilters} className="px-3.5 py-2 bg-[#004A52] text-white font-bold rounded-lg">Xóa bộ lọc</button>
+                  )}
+                </div>
+              )}
+              {visibleRows.map(({ task, metrics, status }) => {
+                const requester = getUserById(task.requesterId);
+                const handler = getUserById(task.handlerId);
+                return (
+                  <button
+                    key={task.id} onClick={() => openDetail(task)}
+                    className={`w-full text-left bg-white rounded-xl border p-3 shadow-sm active:bg-teal-50 ${
+                      metrics.isOverdue ? 'border-red-300' : 'border-slate-200'
+                    } ${task.isCompleted ? 'opacity-70' : ''}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 shrink-0">{task.code}</span>
+                        {task.priority === 'Urgent' && !task.isCompleted && <AlertTriangle size={12} className="text-amber-600 shrink-0" />}
+                        <span className="text-[10px] text-slate-400 truncate">{task.category}</span>
+                      </div>
+                      <StageBadge status={status} />
+                    </div>
+                    <div className="font-bold text-[13px] text-slate-800 mt-1.5 leading-snug">{task.name}</div>
+                    <div className="text-[11px] text-slate-500 mt-1">
+                      YC: <strong>{requester.name}</strong> ({requester.dept})
+                      <span className="mx-1 text-slate-300">→</span>
+                      <span className="text-[#004A52] font-bold">Xử lý: {handler.name} ({handler.dept})</span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] mt-2">
+                      <span className={`flex items-center gap-1 ${metrics.isOverdue ? 'text-red-600 font-bold' : 'text-slate-500'}`}>
+                        <Clock size={11} /> {metrics.label}
+                      </span>
+                      <span className="font-extrabold text-slate-700">{metrics.progress}%</span>
+                    </div>
+                    <div className="h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
+                      <div className={`h-full rounded-full ${getBarColor(task, metrics).split(' ')[0]}`} style={{ width: `${metrics.progress}%` }} />
+                    </div>
+                    <div className="text-[10px] text-slate-400 mt-1.5">
+                      {formatShortDate(task.startDate)} → {task.deadlineDate ? formatShortDate(task.deadlineDate) : 'chưa có Deadline'}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
             {/* ==================== BẢNG GANTT ==================== */}
-            <div className="flex-1 overflow-auto p-5 bg-slate-100/70">
-              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden" style={{minWidth: `${380 + calendarGrid.days.length * 42}px`}}>
+            <div className={`flex-1 overflow-auto p-2 sm:p-5 bg-slate-100/70 ${mobileView === 'list' ? 'hidden md:block' : ''}`}>
+              <div className="gantt bg-white border border-slate-200 rounded-2xl overflow-hidden" style={{minWidth: `calc(var(--lw) + ${calendarGrid.days.length * 42}px)`}}>
                 {/* Tầng 1: mã tuần */}
                 <div className="flex border-b border-white/20 bg-[#138A9C] text-white text-xs font-extrabold">
-                  <div className="w-[380px] shrink-0 px-4 py-2.5 bg-[#004A52] border-r border-white/20 flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-[#FFD61F]">
-                      <Calendar size={15} /> LỊCH PANEL ({calendarGrid.weeks[0]?.label} → {calendarGrid.weeks[calendarGrid.weeks.length - 1]?.label})
+                  <div className="gantt-left px-3 sm:px-4 py-2.5 bg-[#004A52] border-r border-white/20 flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-2 text-[#FFD61F] min-w-0">
+                      <Calendar size={15} className="shrink-0" /> <span className="truncate">LỊCH PANEL ({calendarGrid.weeks[0]?.label} → {calendarGrid.weeks[calendarGrid.weeks.length - 1]?.label})</span>
                     </span>
-                    <span className="text-[10px] text-teal-200 font-semibold">5 ngày / week</span>
+                    <span className="hidden md:inline text-[10px] text-teal-200 font-semibold whitespace-nowrap">T2 → T6</span>
                   </div>
                   <div className="flex-1 flex">
                     {calendarGrid.weeks.map((wk) => (
                       <div
                         key={wk.weekIndex}
-                        title={`${wk.fullTitle}: ${formatFullVNDate(wk.firstIso)} → ${formatFullVNDate(wk.lastIso)}`}
-                        className={`flex-1 min-w-0 py-1.5 px-2 text-center border-r border-white/25 truncate ${wk.weekCode ? '' : 'italic text-white/70'}`}
+                        title={`${wk.fullTitle} – Lịch Panel ${wk.panelYear}${wk.estimated ? ' (tạm tính, chưa khai báo)' : ''}: ${formatFullVNDate(wk.firstIso)} → ${formatFullVNDate(wk.lastIso)}`}
+                        className={`flex-1 min-w-0 py-1.5 px-2 text-center border-r border-white/25 truncate ${wk.estimated ? 'italic text-white/80' : ''}`}
                       >
-                        <div className="truncate">{wk.fullTitle}</div>
+                        <div className="truncate">{wk.fullTitle}{wk.estimated ? ' ?' : ''}</div>
                         <div className="text-[10px] font-semibold text-teal-100/90">{formatShortDate(wk.firstIso)} – {formatShortDate(wk.lastIso)}</div>
                       </div>
                     ))}
@@ -1503,18 +1841,17 @@ function Dashboard({ me, authUser }) {
 
                 {/* Tầng 2: thứ */}
                 <div className="flex border-b border-white/20 bg-[#199BAE] text-white text-[11px] font-bold">
-                  <div className="w-[380px] shrink-0 px-4 py-1.5 bg-[#005B66] border-r border-white/20 flex items-center justify-between text-teal-100">
-                    <span>Danh sách Request / Công việc ({visibleRows.length})</span>
-                    <span>Trạng thái</span>
+                  <div className="gantt-left px-3 sm:px-4 py-1.5 bg-[#005B66] border-r border-white/20 flex items-center justify-between text-teal-100">
+                    <span className="truncate">Danh sách Request ({visibleRows.length})</span>
+                    <span className="hidden md:inline">Trạng thái</span>
                   </div>
                   <div className="flex-1 flex">
                     {calendarGrid.days.map((d) => (
                       <div
                         key={`day-${d.colIndex}`}
-                        title={d.afterWeekendGap ? 'Sau cuối tuần (T7, CN được bỏ qua)' : undefined}
-                        className={`flex-1 py-1.5 text-center border-r ${d.isWeekBoundary ? 'border-r-white/50' : 'border-r-white/20'} ${
-                          d.afterWeekendGap ? 'border-l-2 border-l-[#FFD61F]' : ''
-                        } ${d.isToday ? 'bg-orange-500 font-extrabold' : ''}`}
+                        className={`flex-1 py-1.5 text-center border-r ${d.isWeekBoundary ? 'border-r-white/60' : 'border-r-white/20'} ${
+                          d.isToday ? 'bg-orange-500 font-extrabold' : d.inRange ? '' : 'bg-black/20 text-white/60'
+                        }`}
                       >
                         {d.dayName}
                       </div>
@@ -1524,17 +1861,18 @@ function Dashboard({ me, authUser }) {
 
                 {/* Tầng 3: ngày */}
                 <div className="flex border-b border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-600">
-                  <div className="w-[380px] shrink-0 px-4 py-1.5 border-r border-slate-200 flex items-center justify-between text-slate-500">
-                    <span>Bấm vào dòng để xem / cập nhật</span>
-                    <span>Tiến độ</span>
+                  <div className="gantt-left px-3 sm:px-4 py-1.5 border-r border-slate-200 flex items-center justify-between text-slate-500">
+                    <span className="truncate">Bấm vào dòng để xem / cập nhật</span>
+                    <span className="hidden md:inline">Tiến độ</span>
                   </div>
                   <div className="flex-1 flex">
                     {calendarGrid.days.map((d) => (
                       <div
                         key={`date-${d.colIndex}`}
-                        className={`flex-1 py-1.5 text-center border-r ${d.isWeekBoundary ? 'border-r-slate-300' : 'border-r-slate-200'} ${
-                          d.afterWeekendGap ? 'border-l-2 border-l-amber-400' : ''
-                        } ${d.isToday ? 'bg-orange-500 text-white font-extrabold' : ''}`}
+                        title={d.holiday ? `Nghỉ lễ: ${d.holiday}` : d.inRange ? undefined : 'Ngoài thời gian dự án'}
+                        className={`flex-1 py-1.5 text-center border-r ${d.isWeekBoundary ? 'border-r-slate-400' : 'border-r-slate-200'} ${
+                          d.isToday ? 'bg-orange-500 text-white font-extrabold' : d.holiday ? 'bg-rose-100 text-rose-700' : d.inRange ? '' : 'day-off text-slate-400'
+                        }`}
                       >
                         {d.shortDate}
                       </div>
@@ -1575,7 +1913,7 @@ function Dashboard({ me, authUser }) {
                             small ? 'bg-slate-50/70 opacity-60 hover:opacity-100' : 'bg-white hover:bg-teal-50/40'
                           }`}
                         >
-                          <div className={`w-[380px] shrink-0 px-4 border-r border-slate-200 flex flex-col justify-center ${small ? 'py-1.5' : 'py-3.5'}`}>
+                          <div className={`gantt-left px-3 sm:px-4 border-r border-slate-200 flex flex-col justify-center ${small ? 'py-1.5' : 'py-3.5'}`}>
                             <div className="flex items-center justify-between gap-1.5">
                               <div className="flex items-center gap-1.5 min-w-0">
                                 <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
@@ -1588,7 +1926,7 @@ function Dashboard({ me, authUser }) {
                                   {task.name}
                                 </span>
                               </div>
-                              <div className="flex items-center gap-1 shrink-0">
+                              <div className="hidden md:flex items-center gap-1 shrink-0">
                                 {canEditTask(task) && (
                                   <button
                                     onClick={(e) => deleteTask(task, e)} title="Xóa request"
@@ -1608,8 +1946,8 @@ function Dashboard({ me, authUser }) {
                                   <span className="text-[#004A52] font-bold">Xử lý: {handler.name} ({handler.dept})</span>
                                 </div>
                                 <div className="flex items-center justify-between text-[10px] text-slate-400 mt-1">
-                                  <span className={`flex items-center gap-1 ${metrics.isOverdue ? 'text-red-600 font-bold' : ''}`}>
-                                    <Clock size={10} /> {metrics.label}
+                                  <span className={`flex items-center gap-1 min-w-0 ${metrics.isOverdue ? 'text-red-600 font-bold' : ''}`}>
+                                    <Clock size={10} className="shrink-0" /> <span className="truncate">{metrics.label}</span>
                                   </span>
                                   <span className="font-extrabold text-slate-700">{metrics.progress}%</span>
                                 </div>
@@ -1623,8 +1961,8 @@ function Dashboard({ me, authUser }) {
                                 <div
                                   key={d.dateIso}
                                   className={`flex-1 h-full border-r ${d.isWeekBoundary ? 'border-r-slate-300' : 'border-r-slate-100'} ${
-                                    d.afterWeekendGap ? 'border-l-2 border-l-amber-200' : ''
-                                  } ${d.isToday ? 'bg-orange-50/60' : ''}`}
+                                    d.isToday ? 'bg-orange-50/60' : d.holiday ? 'bg-rose-50' : d.inRange ? '' : 'day-off'
+                                  }`}
                                 />
                               ))}
                             </div>
@@ -1668,9 +2006,9 @@ function Dashboard({ me, authUser }) {
                     {todayColIndex >= 0 && (
                       <div
                         className="absolute top-1 z-30 pointer-events-none"
-                        style={{ left: `calc(380px + (100% - 380px) * ${(todayColIndex + 0.5) / calendarGrid.days.length})` }}
+                        style={{ left: `calc(var(--lw) + (100% - var(--lw)) * ${(todayColIndex + 0.5) / calendarGrid.days.length})` }}
                       >
-                        <span className="-translate-x-1/2 inline-block bg-[#FF8200] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow">
+                        <span className="-translate-x-1/2 inline-block bg-[#FF8200] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow whitespace-nowrap">
                           HÔM NAY ({formatShortDate(today)})
                         </span>
                       </div>
@@ -1691,9 +2029,9 @@ function Dashboard({ me, authUser }) {
         const creator = getUserById(detailTask.createdBy);
         const updater = getUserById(detailTask.updatedBy);
         return (
-          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) closeDetail(); }}>
+          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) closeDetail(); }}>
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
-              <div className="bg-[#004A52] text-white p-5 flex items-center justify-between">
+              <div className="bg-[#004A52] text-white p-4 sm:p-5 flex items-center justify-between">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="px-2 py-0.5 bg-[#FFD61F] text-[#004A52] font-extrabold text-xs rounded">{detailTask.code}</span>
@@ -1705,7 +2043,7 @@ function Dashboard({ me, authUser }) {
                 <button onClick={closeDetail} className="p-1.5 hover:bg-white/10 rounded-lg shrink-0"><X size={18} /></button>
               </div>
 
-              <div className="p-6 space-y-4 text-xs max-h-[75vh] overflow-y-auto">
+              <div className="p-4 sm:p-6 space-y-4 text-xs max-h-[75vh] overflow-y-auto">
                 {editable ? (
                   <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2 text-emerald-900">
                     <span className="flex items-center gap-2"><Unlock size={15} className="text-emerald-600 shrink-0" /> Bạn có quyền cập nhật request này.</span>
@@ -1750,7 +2088,7 @@ function Dashboard({ me, authUser }) {
                   </select>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                   {[['requesterId', 'Người yêu cầu'], ['handlerId', 'Người xử lý / Phê duyệt (PIC)']].map(([field, label]) => (
                     <div key={field}>
                       <span className="text-slate-500 block mb-1 font-semibold">{label}</span>
@@ -1818,6 +2156,7 @@ function Dashboard({ me, authUser }) {
                       className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white disabled:bg-slate-100"
                     />
                   </div>
+                  {editable && holidayNote(draft.deadlineDate) && <p className="col-span-2 text-[11px] text-amber-700">⚠ Deadline {holidayNote(draft.deadlineDate)}</p>}
                 </div>
 
                 <div>
@@ -1838,7 +2177,7 @@ function Dashboard({ me, authUser }) {
                   {detailTask.updatedBy && (<> • Cập nhật lần cuối: <strong>{updater.name}</strong>{detailTask.updatedAt && ` lúc ${formatTimestamp(detailTask.updatedAt)}`}</>)}
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
                   {editable && (
                     <button onClick={() => deleteTask(detailTask)} className="flex items-center gap-1 font-bold text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg">
                       <Trash2 size={14} /> Xóa
@@ -1872,7 +2211,7 @@ function Dashboard({ me, authUser }) {
 
       {/* ==================== MODAL: ĐỔI MẬT KHẨU ==================== */}
       {showPasswordModal && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setShowPasswordModal(false); }}>
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setShowPasswordModal(false); }}>
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
             <div className="bg-[#004A52] text-white p-4 flex items-center justify-between">
               <h3 className="text-sm font-bold flex items-center gap-2"><KeyRound size={16} className="text-[#FFD61F]" /> Đổi mật khẩu</h3>
@@ -1900,8 +2239,8 @@ function Dashboard({ me, authUser }) {
         </div>
       )}
 
-      {isAdmin && showAudit && <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setShowAudit(false); }}>
-        <div className="bg-white rounded-2xl shadow-xl p-5 w-full max-w-4xl max-h-[85vh] overflow-y-auto">
+      {isAdmin && showAudit && <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-2 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setShowAudit(false); }}>
+        <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-5 w-full max-w-4xl max-h-[85vh] overflow-y-auto">
           <div className="flex items-center justify-between mb-4 border-b pb-3">
             <div><h2 className="font-extrabold text-lg text-[#004A52]">Lịch sử thay đổi</h2>
               <p className="text-xs text-slate-500">Nhật ký thao tác trên Project và Request, chỉ Admin được xem.</p></div>
@@ -1924,79 +2263,163 @@ function Dashboard({ me, authUser }) {
                 {changed.length > 0 ? <details className="mt-2 rounded-lg bg-slate-50 p-2">
                   <summary className="cursor-pointer font-bold text-[#007A86]">Xem {changed.length} nội dung thay đổi</summary>
                   <div className="mt-2 space-y-1.5">
-                    {changed.map(c => <div key={c.label} className="grid grid-cols-[130px_1fr] gap-2 border-t border-slate-200 pt-1.5">
+                    {changed.map(c => <div key={c.label} className="grid grid-cols-[110px_1fr] sm:grid-cols-[130px_1fr] gap-2 border-t border-slate-200 pt-1.5">
                       <span className="font-bold text-slate-600">{c.label}</span>
-                      <span className="break-words">{c.hasBefore ? <><span className="text-slate-500">{c.from}</span><span className="text-slate-400 mx-2">→</span></> : null}<strong className="text-[#004A52]">{c.to}</strong></span>
+                      <span className="break-words min-w-0">{c.hasBefore ? <><span className="text-slate-500">{c.from}</span><span className="text-slate-400 mx-2">→</span></> : null}<strong className="text-[#004A52]">{c.to}</strong></span>
                     </div>)}
                   </div>
-                </details> : <p className="mt-2 text-slate-400 italic">{log.action === 'RESTORE' ? 'Đã nhập lại dữ liệu từ file Backup.' : log.action === 'CREATE' ? 'Đã tạo bản ghi mới.' : log.action === 'DELETE' ? 'Đã xóa bản ghi.' : 'Bản ghi cũ không có chi tiết thay đổi để hiển thị.'}</p>}
+                </details> : <p className="mt-2 text-slate-400 italic">{log.kind === 'calendar' ? 'Đã cập nhật Lịch Panel / ngày lễ.' : log.action === 'RESTORE' ? 'Đã nhập lại dữ liệu từ file Backup.' : log.action === 'CREATE' ? 'Đã tạo bản ghi mới.' : log.action === 'DELETE' ? 'Đã xóa bản ghi.' : 'Bản ghi cũ không có chi tiết thay đổi để hiển thị.'}</p>}
               </div>;
             })}
           </div>
         </div>
       </div>}
-      {/* ==================== MODAL: TẠO / SỬA DỰ ÁN ==================== */}
-      {projectModal && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setProjectModal(null); }}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden">
-            <div className="bg-[#004A52] text-white p-5 flex items-center justify-between">
-              <h3 className="text-base font-bold flex items-center gap-2">
-                <Calendar size={18} className="text-[#FFD61F]" />
-                {projectModal.mode === 'create' ? 'Tạo Dự Án Mới' : 'Chỉnh Sửa Dự Án & Lịch Panel'}
-              </h3>
-              <button onClick={() => setProjectModal(null)} className="p-1.5 hover:bg-white/10 rounded-lg"><X size={18} /></button>
-            </div>
-            <form onSubmit={handleSaveProject} className="p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
-              <div className="grid grid-cols-4 gap-2.5">
-                <div className="col-span-2">
-                  <label className="font-bold text-slate-700 block mb-1">Tên Dự Án *</label>
-                  <input
-                    type="text" autoFocus value={projectModal.name}
-                    onChange={(e) => setProjectModal({ ...projectModal, name: e.target.value, error: '' })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-slate-700 block mb-1">Mã Dự Án</label>
-                  <input
-                    type="text" value={projectModal.code} placeholder="VD: QMob-VN-01"
-                    onChange={(e) => setProjectModal({ ...projectModal, code: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl"
-                  />
-                </div>
-                <div>
-                  <label className="font-bold text-slate-700 block mb-1">Thị trường</label>
-                  <input
-                    type="text" list="market-list" value={projectModal.market} placeholder="VD: Vietnam"
-                    onChange={(e) => setProjectModal({ ...projectModal, market: e.target.value })}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl"
-                  />
-                  <datalist id="market-list">{MARKETS.map((m) => <option key={m} value={m} />)}</datalist>
-                </div>
-              </div>
 
-              <div className="bg-[#FFF9E6] p-3.5 rounded-xl border border-amber-200">
-                <label className="font-bold text-slate-800 block mb-1">Start Date *</label>
-                <div className="flex items-center gap-3">
-                  <input
-                    type="date" value={projectModal.startDate}
-                    onChange={(e) => setProjectModal({ ...projectModal, startDate: e.target.value, error: '' })}
-                    className="w-48 px-3 py-2 border border-slate-300 rounded-xl bg-white font-extrabold text-[#991B1B]"
-                  />
-                  {projectModal.startDate && (
-                    <span className="text-[11px] text-slate-600">{DAY_NAMES_VN[getDayOfWeek(projectModal.startDate)]}, {formatFullVNDate(projectModal.startDate)}</span>
+      {/* ==================== MODAL: TẠO / SỬA DỰ ÁN ==================== */}
+      {projectModal && (() => {
+        const startMon = projectModal.startDate ? mondayOf(nextWorkingDay(projectModal.startDate)) : '';
+        const endMon = projectModal.endDate ? mondayOf(prevWorkingDay(projectModal.endDate)) : '';
+        const known = new Set(panelWeekOptions.map((w) => w.monday));
+        const optionYears = Array.from(new Set(panelWeekOptions.map((w) => w.year)));
+        const weekSelect = (which, value) => (
+          <select
+            value={value} onChange={(e) => setProjectWeek(which, e.target.value)}
+            aria-label={which === 'start' ? 'Chọn nhanh tuần bắt đầu' : 'Chọn nhanh tuần kết thúc'}
+            className="w-full px-2 py-1.5 border border-slate-300 rounded-lg bg-white font-bold text-[#004A52]"
+          >
+            {!value && <option value="">— chọn tuần —</option>}
+            {value && !known.has(value) && <option value={value}>{getPanelWeek(value, panel).code} (năm chưa khai báo)</option>}
+            {optionYears.map((yr) => (
+              <optgroup key={yr} label={`Lịch Panel ${yr}`}>
+                {panelWeekOptions.filter((w) => w.year === yr).map((w) => (
+                  <option key={w.monday} value={w.monday}>{w.code} · {formatShortDate(w.monday)} – {formatShortDate(addDays(w.monday, 4))}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        );
+        return (
+          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setProjectModal(null); }}>
+            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden">
+              <div className="bg-[#004A52] text-white p-4 sm:p-5 flex items-center justify-between">
+                <h3 className="text-base font-bold flex items-center gap-2">
+                  <Calendar size={18} className="text-[#FFD61F]" />
+                  {projectModal.mode === 'create' ? 'Tạo Dự Án Mới' : 'Chỉnh Sửa Dự Án & Thời Gian'}
+                </h3>
+                <button onClick={() => setProjectModal(null)} className="p-1.5 hover:bg-white/10 rounded-lg"><X size={18} /></button>
+              </div>
+              <form onSubmit={handleSaveProject} className="p-4 sm:p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div className="col-span-2">
+                    <label className="font-bold text-slate-700 block mb-1">Tên Dự Án *</label>
+                    <input
+                      type="text" autoFocus value={projectModal.name}
+                      onChange={(e) => setProjectModal({ ...projectModal, name: e.target.value, error: '' })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-slate-700 block mb-1">Mã Dự Án</label>
+                    <input
+                      type="text" value={projectModal.code} placeholder="VD: QMob-VN-01"
+                      onChange={(e) => setProjectModal({ ...projectModal, code: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-xl"
+                    />
+                  </div>
+                  <div>
+                    <label className="font-bold text-slate-700 block mb-1">Thị trường</label>
+                    <input
+                      type="text" list="market-list" value={projectModal.market} placeholder="VD: Vietnam"
+                      onChange={(e) => setProjectModal({ ...projectModal, market: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-xl"
+                    />
+                    <datalist id="market-list">{MARKETS.map((m) => <option key={m} value={m} />)}</datalist>
+                  </div>
+                </div>
+
+                {/* Thời gian dự án: chọn ngày bất kỳ, hoặc chọn nhanh theo tuần P%W% */}
+                <div className="bg-[#FFF9E6] p-3.5 rounded-xl border border-amber-200 space-y-2.5">
+                  <div className="font-bold text-slate-800">Thời gian dự án *</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[['start', 'Ngày bắt đầu', 'startDate', startMon], ['end', 'Ngày kết thúc', 'endDate', endMon]].map(([which, label, field, mon]) => (
+                      <div key={which} className="space-y-1.5">
+                        <label className="font-bold text-slate-700 block">{label}</label>
+                        <input
+                          type="date" value={projectModal[field]}
+                          min={which === 'end' ? projectModal.startDate || undefined : undefined}
+                          onChange={(e) => setProjectModal({ ...projectModal, [field]: e.target.value, error: '' })}
+                          className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-extrabold text-[#991B1B]"
+                        />
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[10px] text-slate-500 whitespace-nowrap">hoặc chọn tuần:</span>
+                          {weekSelect(which, mon)}
+                        </div>
+                        {projectModal[field] && (
+                          <p className="text-[11px] text-slate-600">
+                            {DAY_NAMES_VN[getDayOfWeek(projectModal[field])]}, {formatFullVNDate(projectModal[field])}
+                            {isWeekendIso(projectModal[field]) && (
+                              <span className="text-amber-700 font-semibold">
+                                {' '}– cuối tuần, lịch sẽ tính {which === 'start' ? 'từ' : 'đến'} {formatShortDate(which === 'start' ? nextWorkingDay(projectModal[field]) : prevWorkingDay(projectModal[field]))}
+                              </span>
+                            )}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-[11px] text-slate-500">
+                    Mã <strong>P%W%</strong> được điền tự động theo Lịch Panel của công ty. Dự án có thể bắt đầu hoặc kết thúc giữa tuần; các ngày ngoài dự án sẽ hiện mờ trên lịch.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="font-bold text-slate-700 block mb-1.5">
+                    Các tuần của dự án {pmGrid ? `(${pmGrid.weeks.length} tuần: ${pmGrid.weeks[0].label} → ${pmGrid.weeks[pmGrid.weeks.length - 1].label})` : ''}
+                  </label>
+                  {!pmGrid ? (
+                    <div className="p-3 rounded-xl border border-slate-200 text-slate-400">Chọn Ngày bắt đầu và Ngày kết thúc hợp lệ để xem các tuần.</div>
+                  ) : (
+                    <div className="border border-slate-200 rounded-xl overflow-hidden">
+                      <div className="grid grid-cols-12 gap-2 px-3 py-2 bg-slate-100 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                        <div className="col-span-3">Mã tuần</div>
+                        <div className="col-span-4">Ngày làm việc</div>
+                        <div className="col-span-5">Tên Phase (không bắt buộc)</div>
+                      </div>
+                      <div className="max-h-56 overflow-y-auto">
+                        {pmGrid.weeks.slice(0, MAX_PROJECT_WEEKS).map((wk) => {
+                          const n = diffDays(wk.firstIso, wk.lastIso) + 1;
+                          return (
+                            <div key={wk.monday} className="grid grid-cols-12 gap-2 px-3 py-2 items-center border-t border-slate-100">
+                              <div className="col-span-3">
+                                <span className={`inline-block px-2 py-1 rounded-lg font-extrabold text-[11px] ${wk.estimated ? 'bg-amber-100 text-amber-800' : 'bg-[#004A52] text-[#FFD61F]'}`} title={wk.estimated ? 'Năm này chưa khai báo trong Lịch Panel, mã đang tạm tính' : `Lịch Panel ${wk.panelYear}`}>
+                                  {wk.label}{wk.estimated ? ' ?' : ''}
+                                </span>
+                              </div>
+                              <div className="col-span-4 text-[11px] leading-tight">
+                                <div className="font-bold text-slate-800">{formatShortDate(wk.firstIso)} → {formatShortDate(wk.lastIso)}</div>
+                                <div className={`text-[10px] ${n < 5 ? 'text-amber-700 font-semibold' : 'text-slate-400'}`}>{n < 5 ? `Tuần lẻ: ${n} ngày` : 'Đủ 5 ngày'}</div>
+                              </div>
+                              <div className="col-span-5">
+                                <input
+                                  type="text" value={projectModal.weekNotes?.[wk.monday] || ''} placeholder="VD: Data & AI"
+                                  onChange={(e) => setWeekNote(wk.monday, e.target.value)}
+                                  className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg font-semibold"
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  {pmGrid && pmGrid.estimatedYears.length > 0 && (
+                    <p className="text-[11px] text-amber-700 font-semibold mt-1.5">⚠ Lịch Panel năm {pmGrid.estimatedYears.join(', ')} chưa được khai báo nên mã tuần đang tạm tính (đánh dấu “?”). Admin bổ sung ở nút “Lịch Panel”.</p>
+                  )}
+                  {pmOutsideCount > 0 && (
+                    <p className="text-[11px] text-amber-700 font-semibold mt-1.5">⚠ Có {pmOutsideCount} request nằm ngoài khoảng thời gian này. Chúng vẫn được giữ, nhưng không hiện thanh trên lịch.</p>
                   )}
                 </div>
-                {projectModal.startDate && isWeekendIso(projectModal.startDate) ? (
-                  <p className="text-[11px] text-amber-700 font-semibold mt-1.5">
-                    ⚠ Ngày bạn chọn là cuối tuần. Lịch sẽ bắt đầu từ {DAY_NAMES_VN[getDayOfWeek(nextWorkingDay(projectModal.startDate))]}, {formatFullVNDate(nextWorkingDay(projectModal.startDate))}.
-                  </p>
-                ) : (
-                  <p className="text-[11px] text-slate-500 mt-1.5">Hệ thống tự chia <strong>{projectModal.weekCodes.length} week × 5 ngày làm việc</strong> từ ngày này (bỏ qua Thứ Bảy, Chủ Nhật).</p>
-                )}
-              </div>
 
-              <div>
                 <div className="rounded-xl border border-slate-200 p-3">
                   <div className="font-bold mb-2">Người tham gia Project</div>
                   <div className="text-slate-500 text-[11px] mb-2">Người tạo luôn được tham gia. User được giao Request cũng xuất hiện trong My Projects.</div>
@@ -2007,97 +2430,127 @@ function Dashboard({ me, authUser }) {
                     </label>)}
                   </div>
                 </div>
-                <label className="font-bold text-slate-700 block mb-1.5">Mã P%W% & Tên Phase cho {projectModal.weekCodes.length} week *</label>
-                <div className="border border-slate-200 rounded-xl overflow-hidden">
-                  <div className="grid grid-cols-12 gap-2 px-3 py-2 bg-slate-100 text-[10px] font-bold uppercase tracking-wide text-slate-500">
-                    <div className="col-span-1">Week</div>
-                    <div className="col-span-4">Ngày (tự động)</div>
-                    <div className="col-span-3">Mã P%W% *</div>
-                    <div className="col-span-4">Tên Phase (không bắt buộc)</div>
-                  </div>
-                  {projectModal.weekCodes.map((_,idx) => {
-                    const preview = buildWorkingDays(projectModal.startDate, projectModal.weekCodes.length * DAYS_PER_WEEK).slice(idx * DAYS_PER_WEEK, (idx + 1) * DAYS_PER_WEEK);
-                    const first = preview[0];
-                    const last = preview[preview.length - 1];
-                    const missing = projectModal.error && !projectModal.weekCodes[idx].trim();
-                    return (
-                      <div key={idx} className="grid grid-cols-12 gap-2 px-3 py-2.5 items-center border-t border-slate-100">
-                        <div className="col-span-1">
-                          <span className="inline-flex w-6 h-6 items-center justify-center rounded-lg bg-[#004A52] text-white font-extrabold text-[11px]">{idx + 1}</span>
-                        </div>
-                        <div className="col-span-4 text-[11px] leading-tight">
-                          {first ? (
-                            <>
-                              <div className="font-bold text-slate-800">{DAY_NAMES[getDayOfWeek(first)]} {formatShortDate(first)} → {DAY_NAMES[getDayOfWeek(last)]} {formatShortDate(last)}</div>
-                              <div className="text-[10px] text-slate-400">{preview.map(formatShortDate).join(' · ')}</div>
-                            </>
-                          ) : <span className="text-slate-400">Chọn Start Date</span>}
-                        </div>
-                        <div className="col-span-3">
-                          <input
-                            type="text" value={projectModal.weekCodes[idx]} placeholder="VD: P11W3"
-                            onChange={(e) => updateModalArray('weekCodes', idx, e.target.value.toUpperCase())}
-                            className={`w-full px-2.5 py-1.5 border rounded-lg font-extrabold text-[#004A52] uppercase ${missing ? 'border-red-400 bg-red-50' : 'border-slate-300'}`}
-                          />
-                        </div>
-                        <div className="col-span-4">
-                          <input
-                            type="text" value={projectModal.weekSubtitles[idx]} placeholder="VD: Data & AI"
-                            onChange={(e) => updateModalArray('weekSubtitles', idx, e.target.value)}
-                            className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg font-semibold"
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
+
+                {projectModal.error && <div className="p-2.5 bg-red-50 text-red-600 rounded-lg border border-red-200 font-semibold">{projectModal.error}</div>}
+
+                <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                  <button type="button" onClick={() => setProjectModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">Hủy</button>
+                  <button type="submit" disabled={busy} className="px-5 py-2 rounded-xl bg-[#004A52] text-white font-bold shadow disabled:opacity-50">
+                    {projectModal.mode === 'create' ? 'Tạo dự án' : 'Lưu thay đổi'}
+                  </button>
                 </div>
-                <div className="flex gap-2 mt-3 mb-2">
-                  <button type="button" onClick={addWeek} className="rounded-lg bg-teal-50 border border-teal-200 px-3 py-2 font-bold">+ Thêm Week</button>
-                  {projectModal.weekCodes.length > 4 && <button type="button" onClick={removeWeek} className="rounded-lg border border-red-200 px-3 py-2 text-red-600">Xóa Week cuối</button>}
-                </div>
-                <div className="mt-2.5 rounded-xl overflow-hidden border border-slate-200">
-                  <div className="px-3 py-1 bg-slate-50 text-[10px] font-bold text-slate-400 uppercase tracking-wide">Xem trước tiêu đề lịch</div>
-                  <div className="flex overflow-x-auto bg-[#138A9C] text-white text-[11px] font-extrabold">
-                    {projectModal.weekCodes.map((_,idx) => {
-                      const code = projectModal.weekCodes[idx].trim().toUpperCase();
-                      const sub = projectModal.weekSubtitles[idx].trim();
-                      const label = getWeekLabel(code, idx);
+              </form>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ==================== MODAL: LỊCH PANEL & NGÀY LỄ (ADMIN) ==================== */}
+      {calModal && isAdmin && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setCalModal(null); }}>
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div className="bg-[#004A52] text-white p-4 sm:p-5 flex items-center justify-between shrink-0">
+              <div>
+                <h3 className="text-base font-bold flex items-center gap-2"><CalendarDays size={18} className="text-[#FFD61F]" /> Lịch Panel & Ngày lễ</h3>
+                <p className="text-xs text-teal-200">Mỗi năm chỉ cần khai báo 1 lần. Mã P%W% của mọi dự án tự cập nhật theo.</p>
+              </div>
+              <button onClick={() => setCalModal(null)} className="p-1.5 hover:bg-white/10 rounded-lg"><X size={18} /></button>
+            </div>
+
+            <div className="p-4 sm:p-6 space-y-5 text-xs overflow-y-auto">
+              <div>
+                <div className="font-bold text-slate-800 mb-1">1. Lịch P%W% theo năm</div>
+                <p className="text-slate-500 text-[11px] mb-2">
+                  Xem trong file lịch công ty: nhập <strong>ngày Thứ Hai của P1W1</strong>. Nếu năm đó có Period 5 tuần (năm 53 tuần) thì chọn Period đó, còn lại để “Không có”.
+                </p>
+                <div className="overflow-x-auto">
+                  <div className="border border-slate-200 rounded-xl overflow-hidden min-w-[560px]">
+                    <div className="grid grid-cols-12 gap-2 px-3 py-2 bg-slate-100 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                      <div className="col-span-2">Năm Panel</div>
+                      <div className="col-span-3">P1W1 bắt đầu (Thứ Hai)</div>
+                      <div className="col-span-3">Period có 5 tuần</div>
+                      <div className="col-span-3">Kết thúc (tự tính)</div>
+                      <div className="col-span-1"></div>
+                    </div>
+                    {calModal.years.map((y, idx) => {
+                      const issue = calYearIssue(y, calModal.years);
+                      const valid = isIsoDate(y.start);
                       return (
-                        <div key={idx} style={{minWidth: 120, flex: 1}} className={`px-2 py-2 text-center border-r border-white/25 truncate ${code ? '' : 'italic text-white/60'}`}>
-                          {sub ? `${label} (${sub})` : label}
+                        <div key={idx} className="border-t border-slate-100 px-3 py-2">
+                          <div className="grid grid-cols-12 gap-2 items-center">
+                            <div className="col-span-2">
+                              <input type="number" min="2000" max="2100" value={y.year} onChange={(e) => updateCalYear(idx, { year: e.target.value })} className="w-full px-2 py-1.5 border border-slate-300 rounded-lg font-extrabold text-[#004A52]" />
+                            </div>
+                            <div className="col-span-3">
+                              <input type="date" value={y.start} onChange={(e) => updateCalYear(idx, { start: e.target.value })} className={`w-full px-2 py-1.5 border rounded-lg bg-white font-bold ${issue?.block ? 'border-red-400 bg-red-50' : 'border-slate-300'}`} />
+                            </div>
+                            <div className="col-span-3">
+                              <select value={y.leapPeriod} onChange={(e) => updateCalYear(idx, { leapPeriod: Number(e.target.value) })} className="w-full px-2 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
+                                <option value={0}>Không có (52 tuần)</option>
+                                {Array.from({ length: 13 }, (_, i) => i + 1).map((p) => <option key={p} value={p}>P{p} có 5 tuần</option>)}
+                              </select>
+                            </div>
+                            <div className="col-span-3 text-slate-600">
+                              {valid ? <>CN <strong>{formatFullVNDate(panelYearEnd(y))}</strong> <span className="text-slate-400">({panelYearWeeks(y)} tuần)</span></> : '—'}
+                            </div>
+                            <div className="col-span-1 text-right">
+                              <button type="button" onClick={() => removeCalYear(idx)} disabled={calModal.years.length <= 1} title="Xóa năm này" className="p-1.5 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600 disabled:opacity-25"><Trash2 size={13} /></button>
+                            </div>
+                          </div>
+                          {issue && <p className={`mt-1 text-[11px] font-semibold ${issue.block ? 'text-red-600' : 'text-amber-700'}`}>⚠ {issue.text}</p>}
                         </div>
                       );
                     })}
                   </div>
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1.5">Nhập mã dạng <strong>P11W3</strong> để bộ lọc Period hoạt động đúng. Tên Phase để trống thì chỉ hiện mã P%W%.</p>
+                <button type="button" onClick={addCalYear} className="mt-2 rounded-lg bg-teal-50 border border-teal-200 px-3 py-2 font-bold text-[#004A52]">+ Thêm năm kế tiếp</button>
               </div>
 
-              {projectModal.error && <div className="p-2.5 bg-red-50 text-red-600 rounded-lg border border-red-200 font-semibold">{projectModal.error}</div>}
-
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button type="button" onClick={() => setProjectModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">Hủy</button>
-                <button type="submit" disabled={busy} className="px-5 py-2 rounded-xl bg-[#004A52] text-white font-bold shadow disabled:opacity-50">
-                  {projectModal.mode === 'create' ? 'Tạo dự án' : 'Lưu thay đổi'}
-                </button>
+              <div>
+                <div className="font-bold text-slate-800 mb-1">2. Ngày nghỉ lễ ({calModal.holidays.length})</div>
+                <p className="text-slate-500 text-[11px] mb-2">Các ngày này được tô hồng trên lịch và app sẽ nhắc khi Deadline rơi vào ngày lễ. Danh sách có sẵn là lịch nghỉ chung của Việt Nam, hãy chỉnh theo thông báo của công ty.</p>
+                <div className="grid grid-cols-12 gap-2 mb-2">
+                  <input type="date" value={calModal.newDate} onChange={(e) => setCalModal({ ...calModal, newDate: e.target.value, error: '' })} className="col-span-5 sm:col-span-3 px-2 py-1.5 border border-slate-300 rounded-lg bg-white" />
+                  <input type="text" value={calModal.newName} onChange={(e) => setCalModal({ ...calModal, newName: e.target.value, error: '' })} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCalHoliday(); } }} placeholder="Tên ngày lễ, VD: Tết Nguyên đán" className="col-span-7 sm:col-span-7 px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+                  <button type="button" onClick={addCalHoliday} className="col-span-12 sm:col-span-2 px-3 py-1.5 bg-[#007A86] text-white font-bold rounded-lg">+ Thêm</button>
+                </div>
+                <div className="border border-slate-200 rounded-xl divide-y divide-slate-100 max-h-52 overflow-y-auto">
+                  {calModal.holidays.length === 0 && <div className="p-4 text-center text-slate-400">Chưa có ngày lễ nào.</div>}
+                  {calModal.holidays.map((h) => (
+                    <div key={h.date} className="flex items-center gap-3 px-3 py-1.5">
+                      <span className="w-40 shrink-0 font-bold text-slate-700">{DAY_NAMES_VN[getDayOfWeek(h.date)]}, {formatFullVNDate(h.date)}</span>
+                      <span className="flex-1 min-w-0 truncate text-slate-600">{h.name}</span>
+                      <span className="hidden sm:inline text-[10px] font-bold text-[#007A86] shrink-0">{getPanelWeek(h.date, normalizePanel({ years: Object.fromEntries(calModal.years.filter((y) => isIsoDate(y.start) && Number.isFinite(parseInt(y.year, 10))).map((y) => [y.year, y])) })).code}</span>
+                      <button type="button" onClick={() => removeCalHoliday(h.date)} title="Xóa ngày lễ" className="p-1 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600 shrink-0"><Trash2 size={12} /></button>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </form>
+
+              {calModal.error && <div className="p-2.5 bg-red-50 text-red-600 rounded-lg border border-red-200 font-semibold">{calModal.error}</div>}
+              <p className="text-[10px] text-slate-400">Dữ liệu lưu tại Firestore <strong>meta/panelCalendar</strong>. Nếu khi lưu báo “Không có quyền”, cần cho phép Admin ghi tài liệu này trong Firestore Rules.</p>
+            </div>
+
+            <div className="flex justify-end gap-2 px-4 sm:px-6 py-3 border-t border-slate-100 shrink-0">
+              <button type="button" onClick={() => setCalModal(null)} className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs">Hủy</button>
+              <button type="button" onClick={handleSaveCalendar} disabled={busy} className="px-5 py-2 rounded-xl bg-[#004A52] text-white font-bold shadow text-xs flex items-center gap-1 disabled:opacity-50"><Save size={13} /> Lưu Lịch Panel</button>
+            </div>
           </div>
         </div>
       )}
 
       {/* ==================== MODAL: TẠO REQUEST ==================== */}
       {showTaskModal && activeProject && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setShowTaskModal(false); }}>
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setShowTaskModal(false); }}>
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
-            <div className="bg-[#004A52] text-white p-5 flex items-center justify-between">
-              <div>
+            <div className="bg-[#004A52] text-white p-4 sm:p-5 flex items-center justify-between">
+              <div className="min-w-0">
                 <h3 className="text-base font-bold">Tạo Request Mới</h3>
-                <p className="text-xs text-teal-200">Dự án: {activeProject.name}</p>
+                <p className="text-xs text-teal-200 truncate">Dự án: {activeProject.name}</p>
               </div>
-              <button onClick={() => setShowTaskModal(false)} className="p-1.5 hover:bg-white/10 rounded-lg"><X size={18} /></button>
+              <button onClick={() => setShowTaskModal(false)} className="p-1.5 hover:bg-white/10 rounded-lg shrink-0"><X size={18} /></button>
             </div>
-            <form onSubmit={handleCreateTask} className="p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
+            <form onSubmit={handleCreateTask} className="p-4 sm:p-6 space-y-4 text-xs max-h-[80vh] overflow-y-auto">
               <div>
                 <label className="font-bold text-slate-700 block mb-1">Tên công việc / Yêu cầu *</label>
                 <input
@@ -2113,7 +2566,7 @@ function Dashboard({ me, authUser }) {
                   {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[['requesterId', 'Người yêu cầu'], ['handlerId', 'Người xử lý (PIC) *']].map(([f, label]) => (
                   <div key={f}>
                     <label className="font-bold text-slate-700 block mb-1">{label}</label>
@@ -2151,6 +2604,8 @@ function Dashboard({ me, authUser }) {
                   <input type="date" min={newTask.startDate} value={newTask.deadlineDate} onChange={(e) => setNewTask({ ...newTask, deadlineDate: e.target.value, error: '' })} className="w-full px-3 py-1.5 border border-slate-200 rounded-lg bg-white" />
                 </div>
                 {newTask.startDate && isWeekendIso(newTask.startDate) && <p className="col-span-2 text-[11px] text-amber-700">⚠ Ngày bắt đầu đang là cuối tuần.</p>}
+                {holidayNote(newTask.startDate) && <p className="col-span-2 text-[11px] text-amber-700">⚠ Ngày bắt đầu {holidayNote(newTask.startDate)}</p>}
+                {holidayNote(newTask.deadlineDate) && <p className="col-span-2 text-[11px] text-amber-700">⚠ Deadline {holidayNote(newTask.deadlineDate)}</p>}
                 {newTaskRangeWarning && <p className="col-span-2 text-[11px] text-amber-700">⚠ {newTaskRangeWarning}</p>}
               </div>
               <div>
@@ -2169,9 +2624,9 @@ function Dashboard({ me, authUser }) {
 
       {/* ==================== MODAL: QUẢN LÝ USER (ADMIN) ==================== */}
       {showUserModal && isAdmin && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setShowUserModal(false); }}>
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-2 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setShowUserModal(false); }}>
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
-            <div className="bg-[#004A52] text-white p-5 flex items-center justify-between shrink-0">
+            <div className="bg-[#004A52] text-white p-4 sm:p-5 flex items-center justify-between shrink-0">
               <div>
                 <h3 className="text-base font-bold flex items-center gap-2"><Shield size={18} className="text-[#FFD61F]" /> Quản lý Nhân sự & Phân quyền</h3>
                 <p className="text-xs text-teal-200">
@@ -2181,13 +2636,13 @@ function Dashboard({ me, authUser }) {
               <button onClick={() => setShowUserModal(false)} className="p-1.5 hover:bg-white/10 rounded-lg"><X size={18} /></button>
             </div>
 
-            <div className="p-6 space-y-4 text-xs overflow-y-auto">
+            <div className="p-4 sm:p-6 space-y-4 text-xs overflow-y-auto">
               <form onSubmit={handleAddUser} className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                 <div className="font-bold text-slate-700">Thêm nhân sự mới</div>
-                <div className="grid grid-cols-12 gap-2">
-                  <input type="text" value={newUser.name} onChange={(e) => { setNewUser({ ...newUser, name: e.target.value }); setUserFormError(''); }} placeholder="Họ và tên" className="col-span-3 px-3 py-2 border border-slate-200 rounded-lg bg-white" />
-                  <input type="email" value={newUser.email} onChange={(e) => { setNewUser({ ...newUser, email: e.target.value }); setUserFormError(''); }} placeholder="Email công ty" className="col-span-3 px-3 py-2 border border-slate-200 rounded-lg bg-white" />
-                  <input type="text" value={newUser.password} onChange={(e) => { setNewUser({ ...newUser, password: e.target.value }); setUserFormError(''); }} placeholder="MK khởi tạo (≥6)" autoComplete="off" className="col-span-2 px-3 py-2 border border-slate-200 rounded-lg bg-white font-bold text-[#004A52]" />
+                <div className="grid grid-cols-2 sm:grid-cols-12 gap-2">
+                  <input type="text" value={newUser.name} onChange={(e) => { setNewUser({ ...newUser, name: e.target.value }); setUserFormError(''); }} placeholder="Họ và tên" className="col-span-2 sm:col-span-3 px-3 py-2 border border-slate-200 rounded-lg bg-white" />
+                  <input type="email" value={newUser.email} onChange={(e) => { setNewUser({ ...newUser, email: e.target.value }); setUserFormError(''); }} placeholder="Email công ty" className="col-span-2 sm:col-span-3 px-3 py-2 border border-slate-200 rounded-lg bg-white" />
+                  <input type="text" value={newUser.password} onChange={(e) => { setNewUser({ ...newUser, password: e.target.value }); setUserFormError(''); }} placeholder="MK khởi tạo (≥6)" autoComplete="off" className="col-span-2 sm:col-span-2 px-3 py-2 border border-slate-200 rounded-lg bg-white font-bold text-[#004A52]" />
                   <select value={newUser.dept} onChange={(e) => setNewUser({ ...newUser, dept: e.target.value })} className="col-span-1 px-1 py-2 border border-slate-200 rounded-lg bg-white font-semibold">
                     {TEAMS.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
@@ -2208,7 +2663,8 @@ function Dashboard({ me, authUser }) {
                 <input type="text" value={userSearch} onChange={(e) => setUserSearch(e.target.value)} placeholder="Tìm theo tên, email hoặc team..." className="w-full pl-8 pr-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-[#007A86]" />
               </div>
 
-              <div className="border border-slate-200 rounded-xl overflow-hidden">
+              <div className="overflow-x-auto">
+              <div className="border border-slate-200 rounded-xl overflow-hidden min-w-[640px]">
                 <div className="grid grid-cols-12 gap-2 px-3 py-2 bg-slate-100 text-[10px] font-bold uppercase tracking-wide text-slate-500">
                   <div className="col-span-4">Nhân sự</div>
                   <div className="col-span-1">Team</div>
@@ -2281,6 +2737,7 @@ function Dashboard({ me, authUser }) {
                   })}
                 </div>
               </div>
+              </div>
               <p className="text-[10px] text-slate-400">
                 Nhân sự nghỉ việc nên dùng <strong>Khóa</strong> thay vì Xóa để giữ lịch sử. Nút <KeyRound size={10} className="inline" /> gửi email đặt lại mật khẩu đến chính nhân viên đó.
               </p>
@@ -2312,11 +2769,11 @@ function Dashboard({ me, authUser }) {
 
       {/* ==================== THÔNG BÁO ==================== */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-[70] bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3 max-w-sm">
+        <div className="fixed bottom-3 left-3 right-3 sm:left-auto sm:bottom-5 sm:right-5 z-[70] bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3 sm:max-w-sm">
           <div className={`p-2 rounded-xl shrink-0 ${toast.type === 'error' ? 'bg-red-600' : toast.type === 'success' ? 'bg-emerald-600' : 'bg-indigo-600'}`}>
             {toast.type === 'error' ? <AlertTriangle size={16} /> : <Bell size={16} />}
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <div className="text-xs font-extrabold text-slate-100">{toast.title}</div>
             {toast.message && <div className="text-xs text-slate-300 mt-0.5">{toast.message}</div>}
           </div>
